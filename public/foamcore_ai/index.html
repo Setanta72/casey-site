@@ -1,0 +1,2766 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CYGNE-DRAFT (V3.1) — Student Induction Lamp Design &amp; Production Report</title>
+  <style>
+    /* =========================================================================
+       CYGNE-DRAFT (V3.1) DESIGN SYSTEM
+       Palette directly matched to cygne_draft_01_hero2.png + Production PDFs:
+         - Navy Slate PDF Banner:      #0F172A
+         - Atelier Charcoal Backdrop:  #2B333A / #3B444C
+         - Sage-Teal Cutting Mat:      #466A62 / #2E4B45 + 20 mm grid
+         - Matte Foam Core & Card:     #FAF9F5 / #FFFFFF / #FFFDF7
+         - Satin Brass Split Pins:     #F59E0B (on dark) / #B45309 (on light)
+         - Blueprint Kerf Blue:        #0284C7 / #1D4ED8
+         - Locator Burnt Orange:       #C2410C
+       ========================================================================= */
+    :root {
+      color-scheme: light;
+      --navy: #0F172A;
+      --navy-soft: #1E293B;
+      --wall-dark: #283037;
+      --wall-mid: #3A444D;
+      --wall-lit: #4E5A64;
+      --mat-deep: #2B4741;
+      --mat-mid: #3F635B;
+      --mat-lit: #5E847C;
+      --mat-grid: rgba(226, 238, 234, 0.24);
+      --paper-bg: #F6F5F0;
+      --surface: #FFFFFF;
+      --surface-warm: #FFFDF7;
+      --surface-tint: #F1F3F2;
+      --ink: #0F172A;
+      --ink-muted: #475569;
+      --border: #D5DBD9;
+      --border-strong: #94A3B8;
+      --brass: #F59E0B;
+      --brass-ink: #9A3412;
+      --brass-dark: #B45309;
+      --brass-soft: #FEF3C7;
+      --kerf-blue: #0284C7;
+      --rabbet-blue: #1D4ED8;
+      --rabbet-soft: #DBEAFE;
+      --pin-orange: #C2410C;
+      --pass-green: #047857;
+      --pass-soft: #D1FAE5;
+      --radius-sm: 6px;
+      --radius-md: 12px;
+      --radius-lg: 18px;
+      --shadow-card: 0 10px 30px -12px rgba(15, 23, 42, 0.14);
+      --shadow-hero: 0 28px 65px -20px rgba(0, 0, 0, 0.58);
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
+      --max-w: 1220px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--paper-bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+    }
+
+    body {
+      margin: 0;
+      background: var(--paper-bg);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    a {
+      color: var(--rabbet-blue);
+      text-decoration-thickness: 1.5px;
+      text-underline-offset: 3px;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--brass);
+      outline-offset: 2px;
+    }
+
+    .skip-link {
+      position: absolute;
+      inset-block-start: -100px;
+      inset-inline-start: 1rem;
+      z-index: 200;
+      background: var(--navy);
+      color: #FFFFFF;
+      padding: 0.65rem 1rem;
+      border-radius: var(--radius-sm);
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .skip-link:focus {
+      inset-block-start: 0.75rem;
+    }
+
+    /* =========================================================================
+       TOP STICKY NAVIGATION BAR (MATCHES PDF NAVY HEADER + BRASS BADGE)
+       ========================================================================= */
+    .site-header {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 60;
+      background: color-mix(in oklab, var(--navy) 94%, transparent);
+      backdrop-filter: blur(10px);
+      border-block-end: 1px solid rgba(255, 255, 255, 0.12);
+      color: #F8FAFC;
+    }
+
+    .nav-inner {
+      max-width: var(--max-w);
+      margin-inline: auto;
+      padding: 0.72rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      text-decoration: none;
+      color: #FFFFFF;
+    }
+
+    .brand-badge {
+      background: var(--brass);
+      color: var(--navy);
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      padding: 0.22rem 0.55rem;
+      border-radius: 4px;
+      text-transform: uppercase;
+    }
+
+    .brand-title {
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      font-size: 1rem;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: #CBD5E1;
+      text-decoration: none;
+      font-size: 0.86rem;
+      font-weight: 600;
+      padding: 0.42rem 0.72rem;
+      border-radius: var(--radius-sm);
+      transition: background-color 0.16s ease, color 0.16s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
+      color: #FFFFFF;
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .nav-cta {
+      background: var(--mat-mid);
+      color: #FFFFFF !important;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+    }
+    .nav-cta:hover {
+      background: var(--mat-lit) !important;
+    }
+
+    /* =========================================================================
+       HERO SECTION — ATELIER CHARCOAL WALL + DIAGONAL STUDIO SHAFT + CUTTING MAT
+       ========================================================================= */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      color: #F8FAFC;
+      background:
+        linear-gradient(128deg, rgba(255, 255, 255, 0.09) 0%, rgba(255, 255, 255, 0.02) 34%, transparent 52%),
+        linear-gradient(180deg, var(--wall-dark) 0%, var(--wall-mid) 68%, var(--mat-deep) 100%);
+      border-block-end: 4px solid var(--mat-mid);
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset-inline: 0;
+      inset-block-end: 0;
+      block-size: 92px;
+      background-color: var(--mat-deep);
+      background-image:
+        linear-gradient(var(--mat-grid) 1px, transparent 1px),
+        linear-gradient(90deg, var(--mat-grid) 1px, transparent 1px);
+      background-size: 26px 26px;
+      opacity: 0.55;
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      max-width: var(--max-w);
+      margin-inline: auto;
+      padding: 2.8rem 1.25rem 3.4rem;
+      display: grid;
+      grid-template-columns: minmax(0, 1.02fr) minmax(0, 1.25fr);
+      gap: 2.4rem;
+      align-items: center;
+    }
+
+    .eyebrow-row {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      margin-block-end: 0.9rem;
+    }
+
+    .pill-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      padding: 0.28rem 0.65rem;
+      border-radius: 4px;
+    }
+
+    .pill-brass {
+      background: var(--brass);
+      color: var(--navy);
+    }
+
+    .pill-mat {
+      background: color-mix(in oklab, var(--mat-lit) 32%, var(--wall-dark));
+      color: #E2F1ED;
+      border: 1px solid rgba(226, 241, 237, 0.3);
+    }
+
+    .hero h1 {
+      margin: 0 0 0.85rem;
+      font-size: clamp(2.1rem, 4.1vw, 3.3rem);
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      color: #FFFFFF;
+    }
+
+    .hero-lead {
+      margin: 0 0 1.45rem;
+      font-size: 1.04rem;
+      color: #DCE3E8;
+      max-inline-size: 56ch;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-block-end: 1.65rem;
+    }
+
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.88em;
+      background: rgba(15, 23, 42, 0.06);
+      padding: 0.08rem 0.34rem;
+      border-radius: 4px;
+    }
+
+    .section-mat code {
+      background: rgba(255, 255, 255, 0.14);
+      color: #FDE68A;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.68rem 1.02rem;
+      border-radius: var(--radius-sm);
+      font-weight: 700;
+      font-size: 0.87rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1.5px solid transparent;
+      transition: transform 0.14s ease, background-color 0.16s ease, border-color 0.16s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: var(--brass);
+      color: var(--navy);
+      border-color: var(--brass);
+    }
+    .btn-primary:hover {
+      background: #FBBF24;
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.1);
+      color: #FFFFFF;
+      border-color: rgba(255, 255, 255, 0.34);
+    }
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    .btn-outline-dark {
+      background: var(--surface);
+      color: var(--navy);
+      border-color: var(--border-strong);
+    }
+    .btn-outline-dark:hover {
+      border-color: var(--navy);
+      background: var(--surface-tint);
+    }
+
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.65rem;
+    }
+
+    .kpi-card {
+      background: rgba(15, 23, 42, 0.56);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: var(--radius-sm);
+      padding: 0.68rem 0.78rem;
+    }
+
+    .kpi-val {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #FDE68A;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+
+    .kpi-lbl {
+      display: block;
+      font-size: 0.72rem;
+      color: #CBD5E1;
+      margin-block-start: 0.18rem;
+    }
+
+    .hero-frame {
+      margin: 0;
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      background: var(--wall-dark);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: var(--shadow-hero);
+    }
+
+    .hero-img-btn {
+      display: block;
+      width: 100%;
+      padding: 0;
+      border: 0;
+      background: none;
+      cursor: zoom-in;
+      text-align: left;
+    }
+
+    .hero-frame img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+    }
+
+    .hero-caption {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.65rem 1rem;
+      background: rgba(15, 23, 42, 0.88);
+      color: #E2E8F0;
+      font-size: 0.79rem;
+    }
+
+    .zoom-hint {
+      color: #FDE68A;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    /* =========================================================================
+       SHARED SECTION LAYOUT
+       ========================================================================= */
+    .section {
+      padding-block: 4rem;
+    }
+
+    .section-alt {
+      background: var(--surface);
+      border-block: 1px solid var(--border);
+    }
+
+    .section-mat {
+      background-color: var(--mat-deep);
+      background-image:
+        linear-gradient(var(--mat-grid) 1px, transparent 1px),
+        linear-gradient(90deg, var(--mat-grid) 1px, transparent 1px);
+      background-size: 28px 28px;
+      color: #F8FAFC;
+      border-block: 4px solid var(--navy);
+    }
+
+    .container {
+      max-width: var(--max-w);
+      margin-inline: auto;
+      padding-inline: 1.25rem;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      margin-block-end: 2rem;
+    }
+
+    .section-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--brass-dark);
+      margin: 0 0 0.35rem;
+    }
+
+    .section-mat .section-kicker {
+      color: #FDE68A;
+    }
+
+    .section h2 {
+      margin: 0;
+      font-size: clamp(1.55rem, 2.7vw, 2.2rem);
+      line-height: 1.18;
+      letter-spacing: -0.015em;
+    }
+
+    .section-desc {
+      margin: 0.45rem 0 0;
+      color: var(--ink-muted);
+      max-inline-size: 68ch;
+      font-size: 0.96rem;
+    }
+
+    .section-mat .section-desc {
+      color: #DCEBE7;
+    }
+
+    /* =========================================================================
+       VISUAL DESIGN PROGRESSION GRAPHIC (ALWAYS VISIBLE ABOVE TABS)
+       Highlights Phase I (Naive Flat Cutouts 01-03) -> Phase II (True Craft 04-05)
+       ========================================================================= */
+    .progression-board {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+      margin-block-end: 1.75rem;
+    }
+
+    .prog-phases {
+      display: grid;
+      grid-template-columns: 3fr 2fr;
+      border-block-end: 1px solid var(--border);
+    }
+
+    .prog-phase {
+      padding: 0.78rem 1.1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.18rem;
+    }
+
+    .prog-phase-early {
+      background: #EEF2F3;
+      border-inline-end: 2px dashed var(--brass-dark);
+    }
+
+    .prog-phase-craft {
+      background: color-mix(in oklab, var(--brass-soft) 52%, var(--surface));
+    }
+
+    .prog-phase-tag {
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .prog-phase-craft .prog-phase-tag {
+      color: var(--brass-ink);
+    }
+
+    .prog-phase-note {
+      font-size: 0.82rem;
+      color: var(--ink);
+      line-height: 1.35;
+    }
+
+    .prog-track {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 0.85rem;
+      padding: 1.1rem;
+      background: var(--surface-warm);
+      position: relative;
+    }
+
+    .prog-step {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      text-align: left;
+      padding: 0.55rem;
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      border: 2px solid var(--border);
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .prog-step:hover {
+      transform: translateY(-2px);
+      border-color: var(--navy);
+    }
+
+    .prog-step[aria-pressed="true"] {
+      border-color: var(--brass-dark);
+      box-shadow: 0 0 0 2px color-mix(in oklab, var(--brass) 35%, transparent);
+    }
+
+    .prog-step-craft {
+      background: #FFFDF5;
+    }
+
+    .prog-step::after {
+      content: "→";
+      position: absolute;
+      inset-inline-end: -0.78rem;
+      inset-block-start: 36%;
+      z-index: 3;
+      width: 1.25rem;
+      height: 1.25rem;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--navy);
+      color: #FFFFFF;
+      font-size: 0.72rem;
+      font-weight: 800;
+      pointer-events: none;
+    }
+
+    .prog-step.prog-inflection::after {
+      background: var(--brass);
+      color: var(--navy);
+      box-shadow: 0 0 0 2px var(--surface);
+    }
+
+    .prog-step:last-child::after {
+      display: none;
+    }
+
+    .prog-step-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.3rem;
+      margin-block-end: 0.42rem;
+    }
+
+    .prog-num {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 800;
+      color: var(--navy);
+      background: var(--surface-tint);
+      padding: 0.12rem 0.4rem;
+      border-radius: 3px;
+    }
+
+    .prog-step-craft .prog-num {
+      background: var(--brass-soft);
+      color: var(--brass-ink);
+    }
+
+    .prog-era {
+      font-size: 0.67rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-muted);
+    }
+
+    .prog-step-craft .prog-era {
+      color: var(--kerf-blue);
+    }
+
+    .prog-thumb {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      border-radius: 4px;
+      background: var(--wall-dark);
+      margin-block-end: 0.48rem;
+      border: 1px solid var(--border);
+    }
+
+    .prog-thumb.contain {
+      object-fit: contain;
+      background: #FFFFFF;
+      padding: 0.2rem;
+    }
+
+    .prog-title {
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.2;
+      margin-block-end: 0.2rem;
+    }
+
+    .prog-delta {
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+      line-height: 1.32;
+    }
+
+    .prog-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      padding: 0.6rem 1.1rem;
+      background: var(--navy);
+      color: #E2E8F0;
+      font-size: 0.78rem;
+    }
+
+    .prog-footer strong {
+      color: #FDE68A;
+    }
+
+    /* =========================================================================
+       ACCESSIBLE TABS (MODERN WEB GUIDANCE: focusgroup + border underline +
+       hidden="until-found" with styling strictly on inner wrapper)
+       ========================================================================= */
+    .tabs-shell {
+      display: grid;
+      gap: 1.25rem;
+    }
+
+    .tablist {
+      display: flex;
+      overflow-x: auto;
+      gap: 0.35rem;
+      border-block-end: 2px solid var(--border);
+      scroll-snap-type: inline proximity;
+      scrollbar-width: thin;
+      padding-block-end: 2px;
+    }
+
+    .tablist [role="tab"],
+    .tablist button {
+      position: relative;
+      flex: none;
+      scroll-snap-align: start;
+      background: transparent;
+      border: 0;
+      color: var(--ink-muted);
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      font-weight: 700;
+      padding: 0.72rem 1rem 0.8rem;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color 0.15s ease;
+    }
+
+    .tablist button:hover {
+      color: var(--navy);
+    }
+
+    .tablist button[aria-selected="true"] {
+      color: var(--navy);
+    }
+
+    /* MANDATORY: Indicate selected tab via border shape (survives Forced Colors Mode) */
+    .tablist button[aria-selected="true"]::after {
+      content: "";
+      position: absolute;
+      inset-inline: 0.4rem;
+      inset-block-end: -2px;
+      border-block-end: 3.5px solid var(--brass-dark);
+    }
+
+    .tab-num {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--kerf-blue);
+      margin-inline-end: 0.35rem;
+    }
+
+    .panels-stack {
+      display: grid;
+    }
+
+    /* MANDATORY: No padding/border/background on [role="tabpanel"] itself because hidden="until-found" keeps box */
+    .panels-stack > [role="tabpanel"] {
+      grid-area: 1 / 1;
+    }
+
+    .panel-inner {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.5rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .stage-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      gap: 1.6rem;
+      align-items: start;
+    }
+
+    .stage-meta {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-block-end: 0.8rem;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.22rem 0.58rem;
+      border-radius: 4px;
+      border: 1px solid transparent;
+    }
+
+    .badge-navy { background: var(--navy); color: #FFFFFF; }
+    .badge-brass { background: var(--brass-soft); color: var(--brass-ink); border-color: #F59E0B; }
+    .badge-blue { background: var(--rabbet-soft); color: var(--rabbet-blue); border-color: #93C5FD; }
+    .badge-green { background: var(--pass-soft); color: var(--pass-green); border-color: #6EE7B7; }
+    .badge-mat { background: #E6F0ED; color: var(--mat-deep); border-color: #9EB9B2; }
+
+    .stage-copy h3 {
+      margin: 0 0 0.6rem;
+      font-size: 1.32rem;
+      color: var(--navy);
+    }
+
+    .stage-copy p {
+      margin: 0 0 0.85rem;
+      color: var(--ink-muted);
+      font-size: 0.94rem;
+    }
+
+    .decision-box {
+      background: var(--surface-warm);
+      border: 1px solid #E9D9B8;
+      border-inline-start: 4px solid var(--brass-dark);
+      border-radius: var(--radius-sm);
+      padding: 0.85rem 1rem;
+      margin-block-start: 1rem;
+    }
+
+    .decision-box strong {
+      display: block;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--brass-ink);
+      margin-block-end: 0.25rem;
+    }
+
+    .decision-box p {
+      margin: 0;
+      color: var(--ink);
+      font-size: 0.9rem;
+    }
+
+    .stage-gallery {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.85rem;
+    }
+
+    .stage-gallery.single {
+      grid-template-columns: 1fr;
+    }
+
+    .figure-card {
+      margin: 0;
+      background: var(--surface-tint);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+    }
+
+    .figure-card.span-2 {
+      grid-column: 1 / -1;
+    }
+
+    .figure-btn {
+      display: block;
+      width: 100%;
+      padding: 0;
+      border: 0;
+      background: var(--wall-dark);
+      cursor: zoom-in;
+    }
+
+    .figure-btn img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      transition: transform 0.22s ease;
+    }
+
+    .figure-btn.contain-img {
+      background: #FFFFFF;
+    }
+    .figure-btn.contain-img img {
+      object-fit: contain;
+      padding: 0.35rem;
+    }
+
+    .figure-btn:hover img {
+      transform: scale(1.02);
+    }
+
+    .figure-card figcaption {
+      padding: 0.55rem 0.72rem;
+      font-size: 0.79rem;
+      color: var(--ink-muted);
+      background: var(--surface);
+      border-block-start: 1px solid var(--border);
+    }
+
+    /* =========================================================================
+       CRITICAL REVIEW V3.1 JOINERY SPOTLIGHT GRID
+       ========================================================================= */
+    .cards-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.25rem;
+    }
+
+    .detail-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .detail-body {
+      padding: 1.15rem 1.2rem 1.25rem;
+      flex: 1;
+    }
+
+    .detail-body h3 {
+      margin: 0.45rem 0 0.45rem;
+      font-size: 1.08rem;
+      color: var(--navy);
+    }
+
+    .detail-body p {
+      margin: 0;
+      font-size: 0.89rem;
+      color: var(--ink-muted);
+    }
+
+    /* =========================================================================
+       LEGEND STRIP (MATCHING CUTTING PLAN PDF COLOR CODES)
+       ========================================================================= */
+    .legend-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      padding: 0.9rem 1.1rem;
+      background: var(--surface-warm);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      margin-block-end: 1.25rem;
+      font-size: 0.83rem;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-weight: 600;
+      color: var(--navy);
+    }
+
+    .swatch-line {
+      inline-size: 24px;
+      block-size: 0;
+      border-block-start: 2.5px solid #111111;
+    }
+    .swatch-kerf {
+      border-block-start: 2.5px dashed var(--kerf-blue);
+    }
+    .swatch-rabbet {
+      inline-size: 18px;
+      block-size: 12px;
+      background: var(--rabbet-soft);
+      border: 1.5px dashed var(--rabbet-blue);
+    }
+    .swatch-pin {
+      inline-size: 12px;
+      block-size: 12px;
+      border-radius: 50%;
+      border: 2px solid var(--pin-orange);
+      background: #FFFFFF;
+    }
+
+    .plan-preview-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 0.9fr);
+      gap: 1.4rem;
+      align-items: start;
+    }
+
+    .plan-sheet-frame {
+      margin: 0;
+      background: #FFFFFF;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+    }
+
+    .plan-sheet-frame img {
+      width: 100%;
+      height: auto;
+    }
+
+    .spec-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 0.65rem;
+    }
+
+    .spec-list li {
+      padding: 0.75rem 0.9rem;
+      background: var(--surface-tint);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+    }
+
+    .spec-list strong {
+      display: block;
+      color: var(--navy);
+      margin-block-end: 0.15rem;
+    }
+
+    /* =========================================================================
+       RESPONSIVE TABLES (MODERN WEB GUIDANCE: container-type: inline-size,
+       sticky thead + sticky row th, stacked mobile cards via --label-*)
+       ========================================================================= */
+    .table-wrapper {
+      overflow: auto;
+      max-inline-size: 100%;
+      container-type: inline-size;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-card);
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 0.89rem;
+    }
+
+    .data-table caption {
+      text-align: left;
+      padding: 0.85rem 1rem;
+      font-weight: 800;
+      font-size: 0.92rem;
+      color: var(--navy);
+      background: var(--surface-warm);
+      border-block-end: 1px solid var(--border);
+    }
+
+    .data-table thead {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 2;
+    }
+
+    .data-table thead th {
+      background: var(--navy);
+      color: #F8FAFC;
+      font-weight: 700;
+      text-align: left;
+      padding: 0.72rem 0.95rem;
+      font-size: 0.8rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .data-table tbody th,
+    .data-table tbody td {
+      padding: 0.68rem 0.95rem;
+      border-block-end: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    .data-table tbody th {
+      position: sticky;
+      inset-inline-start: 0;
+      z-index: 1;
+      background: var(--surface);
+      font-weight: 700;
+      color: var(--navy);
+      text-align: left;
+    }
+
+    .data-table tbody tr:nth-child(even) th,
+    .data-table tbody tr:nth-child(even) td {
+      background: #F9FAF9;
+    }
+
+    .data-table tfoot th,
+    .data-table tfoot td {
+      padding: 0.8rem 0.95rem;
+      background: var(--brass-soft);
+      color: var(--navy);
+      font-weight: 800;
+      border-block-start: 2px solid var(--brass-dark);
+    }
+
+    .num {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .status-pass {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      background: var(--pass-soft);
+      color: var(--pass-green);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 0.16rem 0.5rem;
+      border-radius: 4px;
+      border: 1px solid #6EE7B7;
+    }
+
+    @container (width < 600px) {
+      .data-table,
+      .data-table thead,
+      .data-table tbody,
+      .data-table tfoot,
+      .data-table tr,
+      .data-table th,
+      .data-table td {
+        display: block;
+      }
+
+      .data-table thead {
+        display: none;
+      }
+
+      .data-table tbody tr,
+      .data-table tfoot tr {
+        margin: 0.75rem;
+        border: 1px solid var(--border);
+        border-radius: var(--radius-sm);
+        overflow: hidden;
+      }
+
+      .data-table tbody th {
+        position: sticky;
+        inset-block-start: 0;
+        background: var(--surface-warm);
+        border-block-end: 1px solid var(--border);
+      }
+
+      .data-table td::before {
+        font-weight: 700;
+        color: var(--ink-muted);
+        display: inline-block;
+        margin-inline-end: 0.4rem;
+      }
+
+      .specs-table {
+        --label-2: "Verified V3.1";
+        --label-3: "Target Spec";
+        --label-4: "Status";
+      }
+      .specs-table td:nth-child(2)::before { content: var(--label-2) ": "; }
+      .specs-table td:nth-child(3)::before { content: var(--label-3) ": "; }
+      .specs-table td:nth-child(4)::before { content: var(--label-4) ": "; }
+
+      .bom-table {
+        --label-2: "Specification";
+        --label-3: "Cohort Qty";
+        --label-4: "Est. Cost (USD / GBP)";
+      }
+      .bom-table td:nth-child(2)::before { content: var(--label-2) ": "; }
+      .bom-table td:nth-child(3)::before { content: var(--label-3) ": "; }
+      .bom-table td:nth-child(4)::before { content: var(--label-4) ": "; }
+    }
+
+    /* =========================================================================
+       COHORT CALCULATOR CONTROLS
+       ========================================================================= */
+    .cohort-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1rem 1.2rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      margin-block-end: 1.25rem;
+    }
+
+    .cohort-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .cohort-btn {
+      background: var(--surface-tint);
+      color: var(--navy);
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 0.48rem 0.9rem;
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+    }
+
+    .cohort-btn[aria-pressed="true"] {
+      background: var(--navy);
+      color: #FFFFFF;
+      border-color: var(--navy);
+    }
+
+    .cohort-input-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .cohort-input-wrap input {
+      inline-size: 5.2rem;
+      padding: 0.44rem 0.6rem;
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    /* =========================================================================
+       TEST-BUILD PHOTO PLACEHOLDERS (CUTTING MAT SECTION)
+       ========================================================================= */
+    .build-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.25rem;
+    }
+
+    .photo-slot {
+      background: rgba(15, 23, 42, 0.72);
+      border: 1.5px dashed rgba(253, 230, 138, 0.55);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      backdrop-filter: blur(4px);
+    }
+
+    .photo-slot.has-photo {
+      border-style: solid;
+      border-color: rgba(255, 255, 255, 0.35);
+    }
+
+    .slot-stage {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      background: rgba(26, 44, 40, 0.65);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+    }
+
+    .slot-stage img.real-photo {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      cursor: zoom-in;
+    }
+
+    .slot-placeholder-art {
+      text-align: center;
+      padding: 1.25rem;
+      color: #DCEBE7;
+    }
+
+    .slot-num {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--navy);
+      background: var(--brass);
+      padding: 0.16rem 0.5rem;
+      border-radius: 4px;
+      margin-block-end: 0.6rem;
+    }
+
+    .slot-placeholder-art svg {
+      display: block;
+      margin-inline: auto;
+      margin-block: 0.35rem 0.5rem;
+      opacity: 0.88;
+    }
+
+    .slot-file-hint {
+      display: inline-block;
+      margin-block-start: 0.45rem;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: #FDE68A;
+      background: rgba(15, 23, 42, 0.65);
+      padding: 0.2rem 0.5rem;
+      border-radius: 4px;
+      border: 1px solid rgba(253, 230, 138, 0.3);
+    }
+
+    .slot-meta {
+      padding: 0.95rem 1.05rem 1.05rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      flex: 1;
+    }
+
+    .slot-meta h3 {
+      margin: 0;
+      font-size: 0.98rem;
+      color: #FFFFFF;
+    }
+
+    .slot-meta p {
+      margin: 0;
+      font-size: 0.83rem;
+      color: #CBD5E1;
+    }
+
+    .slot-actions {
+      margin-block-start: auto;
+      padding-block-start: 0.55rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      border-block-start: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .slot-qc-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #E2F1ED;
+      cursor: pointer;
+    }
+
+    .slot-qc-label input {
+      accent-color: var(--brass);
+      inline-size: 1rem;
+      block-size: 1rem;
+    }
+
+    .upload-pill {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #FDE68A;
+      border: 1px solid rgba(253, 230, 138, 0.45);
+      border-radius: 4px;
+      padding: 0.26rem 0.58rem;
+      cursor: pointer;
+      background: rgba(15, 23, 42, 0.5);
+    }
+
+    .upload-pill:hover {
+      background: rgba(245, 158, 11, 0.2);
+    }
+
+    .upload-pill input[type="file"] {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      cursor: pointer;
+    }
+
+    /* =========================================================================
+       NATIVE MODAL LIGHTBOX DIALOG (MODERN WEB GUIDANCE COMPLIANT)
+       ========================================================================= */
+    dialog:modal {
+      overscroll-behavior: contain;
+    }
+
+    dialog::backdrop {
+      background: rgba(15, 23, 42, 0.84);
+      backdrop-filter: blur(5px);
+      overflow: hidden;
+      overscroll-behavior: contain;
+    }
+
+    #lightbox {
+      margin: auto;
+      padding: 0;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: var(--radius-md);
+      background: var(--navy);
+      color: #F8FAFC;
+      max-inline-size: min(94vw, 1180px);
+      max-block-size: 92vh;
+      box-shadow: 0 32px 80px rgba(0, 0, 0, 0.65);
+    }
+
+    #lightbox[open] {
+      display: grid;
+      grid-template-rows: auto minmax(0, 1fr) auto;
+    }
+
+    .lightbox-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.75rem 1.1rem;
+      border-block-end: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .lightbox-bar h1 {
+      margin: 0;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: #FFFFFF;
+    }
+
+    .lightbox-close {
+      background: rgba(255, 255, 255, 0.12);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: var(--radius-sm);
+      padding: 0.38rem 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .lightbox-close:hover {
+      background: var(--brass);
+      color: var(--navy);
+      border-color: var(--brass);
+    }
+
+    .lightbox-media {
+      padding: 0.85rem;
+      display: grid;
+      place-items: center;
+      overflow: auto;
+      background: #1B2228;
+    }
+
+    .lightbox-media img {
+      max-block-size: 74vh;
+      max-inline-size: 100%;
+      width: auto;
+      height: auto;
+      border-radius: 4px;
+    }
+
+    .lightbox-foot {
+      padding: 0.7rem 1.1rem;
+      font-size: 0.84rem;
+      color: #CBD5E1;
+      border-block-start: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    /* =========================================================================
+       FOOTER
+       ========================================================================= */
+    .site-footer {
+      background: var(--navy);
+      color: #CBD5E1;
+      padding: 2.2rem 1.25rem;
+      font-size: 0.85rem;
+    }
+
+    .footer-inner {
+      max-width: var(--max-w);
+      margin-inline: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      color: #FDE68A;
+    }
+
+    /* =========================================================================
+       RESPONSIVE BREAKPOINTS & FORCED COLORS MODE
+       ========================================================================= */
+    @media (max-width: 980px) {
+      .hero-inner,
+      .stage-grid,
+      .plan-preview-grid,
+      .prog-phases {
+        grid-template-columns: 1fr;
+      }
+      .prog-phase-early {
+        border-inline-end: 0;
+        border-block-end: 2px dashed var(--brass-dark);
+      }
+      .prog-track {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .prog-step::after {
+        display: none;
+      }
+      .cards-3,
+      .build-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .kpi-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .cards-3,
+      .build-grid,
+      .stage-gallery,
+      .prog-track {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (forced-colors: active) {
+      .btn,
+      .panel-inner,
+      .detail-card,
+      .photo-slot,
+      .kpi-card,
+      .table-wrapper,
+      .progression-board,
+      .prog-step,
+      #lightbox {
+        border: 2px solid CanvasText;
+      }
+      .prog-step[aria-pressed="true"] {
+        outline: 3px solid Highlight;
+      }
+      .tablist button[aria-selected="true"]::after {
+        border-block-end-color: Highlight;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="nav-inner">
+      <a class="brand" href="#top">
+        <span class="brand-badge">V3.1 PROD</span>
+        <span class="brand-title">CYGNE-DRAFT</span>
+      </a>
+      <nav aria-label="Primary sections">
+        <ul class="nav-links">
+          <li><a href="#evolution">Design Process</a></li>
+          <li><a href="#joinery">V3.1 Joinery</a></li>
+          <li><a href="#plans">1:1 Plans</a></li>
+          <li><a href="#production">Production &amp; BOM</a></li>
+          <li><a href="#test-build" class="nav-cta">Test-Build Photos</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ===================================================================
+         1. HERO SECTION — NEW HERO RENDER + ATELIER PALETTE + KPIs
+         =================================================================== -->
+    <section id="top" class="hero" aria-labelledby="hero-heading">
+      <div class="hero-inner">
+        <div>
+          <div class="eyebrow-row">
+            <span class="pill-tag pill-brass">Iterative Design Progression · V1 → V3.1</span>
+            <span class="pill-tag pill-mat">CYGNE-DRAFT · 1× A4 Foam Core · 45–50 min</span>
+          </div>
+          <h1 id="hero-heading">Refining an Induction Lamp Through Iteration &amp; Craft</h1>
+          <p class="hero-lead">
+            Early concepts began as simple flat-cut slot assemblies that did not yet exploit proper
+            foam-core modeling techniques. Through iterative studio discussion, specialist industrial
+            design critique (half-cut kerf bends, peeled 3&nbsp;mm rabbets, T-beam keels), and a final
+            mechanical DFM review, the lamp evolved into <strong>CYGNE-DRAFT (V3.1)</strong> — a
+            positively-located student induction build.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="https://res.cloudinary.com/do7oi2ioy/raw/upload/v1795981092/casey-site/making/foamcore_ai/plans/CYGNE_DRAFT_Cutting_Plan_A4_1to1.pdf" target="_blank" rel="noopener">
+              Download 1:1 Cutting Plan (PDF)
+            </a>
+            <a class="btn btn-secondary" href="https://res.cloudinary.com/do7oi2ioy/raw/upload/v1795981095/casey-site/making/foamcore_ai/plans/CYGNE_DRAFT_Assembly_Plan.pdf" target="_blank" rel="noopener">
+              2-Page Assembly Plan (PDF)
+            </a>
+          </div>
+          <div class="kpi-strip" aria-label="Verified engineering highlights">
+            <div class="kpi-card">
+              <span class="kpi-val">201.9 mm</span>
+              <span class="kpi-lbl">Overall Height</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-val">126.6×</span>
+              <span class="kpi-lbl">Front Tipping FoS</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-val">6.78×</span>
+              <span class="kpi-lbl">Wrist Holding FoS</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-val">$1.77</span>
+              <span class="kpi-lbl">Kit Cost (£1.43)</span>
+            </div>
+          </div>
+        </div>
+
+        <figure class="hero-frame">
+          <button
+            type="button"
+            class="hero-img-btn"
+            data-lightbox-src="https://res.cloudinary.com/do7oi2ioy/image/upload/v1795981090/casey-site/casey-site/making/foamcore_ai/renders/cygne_draft_01_hero2.jpg"
+            data-lightbox-title="CYGNE-DRAFT (V3.1) — Studio Hero Render"
+            data-lightbox-caption="Final V3.1 positively-located hybrid on the 20 mm sage-teal cutting mat, backed by 1:1 Sheet 1 & Sheet 2 cutting plans and the 2-page double-sided assembly guide."
+          >
+            <img
+              src="https://res.cloudinary.com/do7oi2ioy/image/upload/v1795981090/casey-site/casey-site/making/foamcore_ai/renders/cygne_draft_01_hero2.jpg"
+              alt="CYGNE-DRAFT V3.1 white kerf-bent foam-core desk lamp with glowing warm cream origami drafting hood standing on a sage-teal grid cutting mat in front of pinned cutting and assembly plan sheets."
+              fetchpriority="high"
+            >
+          </button>
+          <figcaption class="hero-caption">
+            <span><strong>Studio Hero Render</strong> — Kerf-bent pill base &amp; arch + origami drafting hood</span>
+            <span class="zoom-hint">Click to inspect ↗</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         2. DESIGN EVOLUTION & PROCESS REPORT (V1 -> CONCEPT A -> B/C/D -> E/F/G -> V3.1)
+         =================================================================== -->
+    <section id="evolution" class="section" aria-labelledby="evolution-heading">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">Iterative Design Progression · Critique to Production</p>
+            <h2 id="evolution-heading">From Naive Flat Cutouts to True Foam-Core Craft</h2>
+            <p class="section-desc">
+              Early explorations (Stages 01–03) intentionally started simple — treating 3&nbsp;mm foam core
+              like flat linkage bars without leveraging authentic modelmaking techniques. Iterative discussion
+              and an industrial-design craft review unlocked half-cut kerf bending, peeled rabbets, and
+              keel-locked T-beams (Stage 04), before a critical DFM pass added positive mortise-and-tenon
+              locators and split-pin locks (Stage 05).
+            </p>
+          </div>
+        </div>
+
+        <!-- ALWAYS-VISIBLE VISUAL PROGRESSION DIAGRAM (CLICKS SYNC WITH DEEP-DIVE TABS BELOW) -->
+        <div class="progression-board" aria-label="Visual design progression from Stage 01 to Stage 05">
+          <div class="prog-phases">
+            <div class="prog-phase prog-phase-early">
+              <span class="prog-phase-tag">Phase I · Stages 01–03 — Simple Early Explorations</span>
+              <span class="prog-phase-note">Flat butt-cut strips &amp; basic planar folds — did not yet leverage proper foam-core modeling craft.</span>
+            </div>
+            <div class="prog-phase prog-phase-craft">
+              <span class="prog-phase-tag">Phase II · Stages 04–05 — True Foam-Core Craft &amp; DFM</span>
+              <span class="prog-phase-note">Kerf-bent curves, peeled 3&nbsp;mm rabbets, keel T-beams &amp; positively pinned mortise-and-tenon joinery.</span>
+            </div>
+          </div>
+
+          <div class="prog-track">
+            <button type="button" class="prog-step" data-jump-tab="tab-s1" aria-pressed="true">
+              <div class="prog-step-head">
+                <span class="prog-num">01</span>
+                <span class="prog-era">Flat Cutout</span>
+              </div>
+              <img class="prog-thumb contain" src="https://res.cloudinary.com/do7oi2ioy/image/upload/v1795981095/casey-site/casey-site/making/foamcore_ai/evolution/v1_handout_page1.png" alt="Stage 01 V1 simple cone baseline">
+              <span class="prog-title">V1 Cone Baseline</span>
+              <span class="prog-delta">Simple zero-glue flat slots &amp; naive octagonal paper cone; proved A4 kit feasibility.</span>
+            </button>
+
+            <button type="button" class="prog-step" data-jump-tab="tab-s2" aria-pressed="false">
+              <div class="prog-step-head">
+                <span class="prog-num">02</span>
+                <span class="prog-era">Flat Cutout</span>
+              </div>
+              <img class="prog-thumb" src="https://res.cloudinary.com/do7oi2ioy/image/upload/v1795981097/casey-site/casey-site/making/foamcore_ai/evolution/v2_01_hero_3quarter.jpg" alt="Stage 02 Concept A twin-boom drafting lamp">
+              <span class="prog-title">Concept A (Frozen)</span>
+              <span class="prog-delta">Added focused drafting hood, but wide flat twin arms felt bulky and unrefined.</span>
+            </button>
+
+            <button type="button" class="prog-step prog-inflection" data-jump-tab="tab-s3" aria-pressed="false">
+              <div class="prog-step-head">
+                <span class="prog-num">03</span>
+                <span class="prog-era">Flat Cutout</span>
+              </div>
+              <img class="prog-thumb" src="https://res.cloudinary.com/do7oi2ioy/image/upload/v1795981098/casey-site/casey-site/making/foamcore_ai/evolution/concepts_01_lineup_overview.jpg" alt="Stage 03 Concepts B, C, and D slim central wrist study">
+              <span class="prog-title">Central Wrist (B–D)</span>
+              <span class="prog-delta">Slimmed arm to a 9&nbsp;mm central spine, but butt-stacked bars still lacked foam-core craft.</span>
+            </button>
+
+            <button type="button" class="prog-step prog-step-craft" data-jump-tab="tab-s4" aria-pressed="false">
+              <div class="prog-step-head">
+                <span class="prog-num">04</span>
+                <span class="prog-era">ID Craft Leap</span>
+              </div>
+              <img class="prog-thumb" src="https://res.cloudinary.com/do7oi2ioy/image/upload/v1795981100/casey-site/casey-site/making/foamcore_ai/evolution/id_01_lineup_EFG.jpg" alt="Stage 04 Industrial Designer studio Concepts E, F, and G">
+              <span class="prog-title">ID Studio (E–G)</span>
+              <span class="prog-delta">Unlocked kerf bends, peeled 3&nbsp;mm rabbets &amp; keel T-beams — isolating E's hood &amp; F's arch.</span>
+            </button>
+
+            <button type="button" class="prog-step prog-step-craft" data-jump-tab="tab-s5" aria-pressed="false">
+              <div class="prog-step-head">
+                <span class="prog-num">05</span>
+                <span class="prog-era">DFM V3.1</span>
+              </div>
+              <img class="prog-thumb" src="https://res.cloudinary.com/do7oi2ioy/image/upload/v1795981090/casey-site/casey-site/making/foamcore_ai/renders/cygne_draft_01_hero2.jpg" alt="Stage 05 final CYGNE-DRAFT V3.1 lamp">
+              <span class="prog-title">CYGNE-DRAFT V3.1</span>
+              <span class="prog-delta">Merged F + E, then added positive mortise-and-tenon locators &amp; 5-pin brass reinforcement.</span>
+            </button>
+          </div>
+
+          <div class="prog-footer">
+            <span><strong>Craft Inflection Point (03 → 04):</strong> Shifting from flat-strip thinking to half-cut kerfs, peeled rabbets &amp; bonded T-beam keels transformed the aesthetic.</span>
+            <span>Click any stage card above to inspect its full rationale &amp; renders below ↓</span>
+          </div>
+        </div>
+
+        <div class="tabs-shell" data-tabs="evolution">
+          <div class="tablist" focusgroup="tablist nomemory" role="tablist" aria-label="Design evolution stages">
+            <button type="button" role="tab" id="tab-s1" aria-selected="true" focusgroupstart>
+              <span class="tab-num">01</span> V1 Cone Baseline
+            </button>
+            <button type="button" role="tab" id="tab-s2" aria-selected="false">
+              <span class="tab-num">02</span> Concept A (Frozen)
+            </button>
+            <button type="button" role="tab" id="tab-s3" aria-selected="false">
+              <span class="tab-num">03</span> Central Wrist (B–D)
+            </button>
+            <button type="button" role="tab" id="tab-s4" aria-selected="false">
+              <span class="tab-num">04</span> ID Studio (E–G)
+            </button>
+            <button type="button" role="tab" id="tab-s5" aria-selected="false">
+              <span class="tab-num">05</span> Hybrid V3 → V3.1
+            </button>
+          </div>
+
+          <div class="panels-stack">
+            <!-- STAGE 1 -->
+            <div role="tabpanel" aria-labelledby="tab-s1" tabindex="0">
+              <div class="panel-inner">
+                <div class="stage-grid">
+                  <div class="stage-copy">
+                    <div class="stage-meta">
+                      <span class="badge badge-navy">Stage 01</span>
+                      <span class="badge badge-mat">Zero Glue · Tab-and-Slot</span>
+                    </div>
+                    <h3>V1 — Octagonal Cone Induction Proof-of-Concept</h3>
+                    <p>
+                      Established the core pedagogical envelope: one A4 sheet of 3&nbsp;mm foam core,
+                      one A4 sheet of warm cream card, brass split pins, and the compact Ø11&nbsp;×&nbsp;15&nbsp;mm
+                      twist-on micro LED with a dual 0°/45° square 8-point interference grip.
+                    </p>
+                    <p>
+                      Proved that a complete desk lamp could be cut, folded, and illuminated inside a single
+                      45-minute student induction session without lasers, CNC routers, or soldering.
+                    </p>
+                    <div class="decision-box">
+                      <strong>Design Critique → Next Step</strong>
+                      <p>
+                        The octagonal paper cone diffused light uniformly in all directions rather than shaping a
+                        focused drafting pool, and the shade-to-arm attachment felt utilitarian.
+                      </p>
+                    </div>
+                  </div>
+                  <div class="stage-gallery">
+                    <figure class="figure-card">
+                      <button type="button" class="figure-btn contain-img" data-lightbox-src="https://res.cloudinary.com/do7oi2ioy/image/upload/v1795981095/casey-site/casey-site/making/foamcore_ai/evolution/v1_handout_page1.png" data-lightbox-title="V1 Octagonal Cone — Induction Handout" data-lightbox-caption="Initial zero-glue foam-core induction lamp architecture and octagonal folded paper cone.">
+                        <img src="https://res.cloudinary.com/do7oi2ioy/image/upload/v1795981095/casey-site/casey-site/making/foamcore_ai/evolution/v1_handout_page1.png" alt="V1 octagonal cone lamp assembly handout preview" loading="lazy">
+                      </button>
+                      <figcaption>V1 zero-glue induction handout &amp; elevation</figcaption>
+                    </figure>
+                    <figure class="figure-card">
+                      <button type="button" class="figure-btn contain-img" data-lightbox-src="https://res.cloudinary.com/do7oi2ioy/image/upload/v1795981101/casey-site/casey-site/making/foamcore_ai/evolution/v1_sheet1_foamcore.png" data-lightbox-title="V1 Foam Core Cutting Template" data-lightbox-caption="Original 1:1 A4 foam-core layout proving single-sheet yield.">
+                        <img src="https://res.cloudinary.com/do7oi2ioy/image/upload/v1795981101/casey-site/casey-site/making/foamcore_ai/evolution/v1_sheet1_foamcore.png" alt="V1 A4 foam core cutting template preview" loading="lazy">
+                      </button>
+                      <figcaption>V1 1:1 A4 foam-core cutting layout</figcaption>
+                    </figure>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- STAGE 2 -->
+            <div role="tabpanel" aria-labelledby="tab-s2" hidden="until-found">
+              <div class="panel-inner">
+                <div class="stage-grid">
+                  <div class="stage-copy">
+                    <div class="stage-meta">
+                      <span class="badge badge-navy">Stage 02</span>
+                      <span class="badge badge-brass">Frozen Baseline — Concept A</span>
+                    </div>
+                    <h3>Concept A — Twin-Boom Gimbal Drafting Hood</h3>
+                    <p>
+                      Introduced a faceted architectural drafting hood with a downward anti-glare brow lip and
+                      a refined foam-core gimbal yoke. Rendered in Blender 5.2 Cycles to validate light cut-off
+                      and proportions on the studio cutting mat.
+                    </p>
+                    <p>
+                      Concept A was frozen intact inside <code>v2_drafting_hood/</code> as a clean reference
+                      baseline before pursuing a slimmer architectural silhouette.
+                    </p>
+                    <div class="decision-box">
+                      <strong>Design Critique → Next Step</strong>
+                      <p>
+                        The twin outer boom arms straddling the full width of the hood made the arm structure visually
+                        heavy. Moving to a central spine — echoing the flagship V6 birch lamp — would slim the silhouette dramatically.
+                      </p>
+                    </div>
+                  </div>
+                  <div class="stage-gallery">
+                    <figure class="figure-card">
+                      <button type="button" class="figure-btn" data-lightbox-src="https://res.cloudinary.com/do7oi2ioy/image/upload/v1795981097/casey-site/casey-site/making/foamcore_ai/evolution/v2_01_hero_3quarter.jpg" data-lightbox-title="Concept A (Frozen) — Front-3/4 Studio Render" data-lightbox-caption="Frozen Concept A baseline featuring twin outer boom arms and the initial drafting hood.">
+                        <img src="https://res.cloudinary.com/do7oi2ioy/image/upload/v1795981097/casey-site/casey-site/making/foamcore_ai/evolution/v2_01_hero_3quarter.jpg" alt="Concept A frozen twin-boom drafting lamp Blender render" loading="lazy">
+                      </button>
+                      <figcaption>Concept A frozen baseline hero</figcaption>
+                    </figure>
+                    <figure class="figure-card">
+                      <button type="button" class="figure-btn" data-lightbox-src="https://res.cloudinary.com/do7oi2ioy/image/upload/v1795981102/casey-site/casey-site/making/foamcore_ai/evolution/v2_02_gimbal_hood_closeup.jpg" data-lightbox-title="Concept A (Frozen) — Gimbal Hood Macro" data-lightbox-caption="Detail of Concept A's twin-yoke brass pin gimbal attachment and open-sky micro LED.">
+                        <img src="https://res.cloudinary.com/do7oi2ioy/image/upload/v1795981102/casey-site/casey-site/making/foamcore_ai/evolution/v2_02_gimbal_hood_closeup.jpg" alt="Concept A gimbal hood macro detail render" loading="lazy">
+                      </button>
+                      <figcaption>Concept A gimbal &amp; hood detail</figcaption>
+                    </figure>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- STAGE 3 -->
+            <div role="tabpanel" aria-labelledby="tab-s3" hidden="until-found">
+              <div class="panel-inner">
+                <div class="stage-grid">
+                  <div class="stage-copy">
+                    <div class="stage-meta">
+                      <span class="badge badge-navy">Stage 03</span>
+                      <span class="badge badge-blue">9 mm Double-Shear Wrist Study</span>
+                    </div>
+                    <h3>Concepts B, C &amp; D — V6-Inspired Slim Central Spine</h3>
+                    <p>
+                      Explored three slim-arm architectures inheriting the flagship V6 Kumiko-Truss central wrist:
+                      <strong>Concept B</strong> (Clevis Spine), <strong>Concept C</strong> (Cantilever Mast), and
+                      <strong>Concept D</strong> (Pantograph Spine).
+                    </p>
+                    <p>
+                      Compressing the upper arm down to a <strong>9&nbsp;mm central double-shear clevis</strong>
+                      (two 3&nbsp;mm outer ears straddling a 3&nbsp;mm central spine) cleared sightlines around the
+                      drafting hood and proved a single central wrist brass pin could hold the 9&nbsp;g head without droop.
+                    </p>
+                    <div class="decision-box">
+                      <strong>Design Critique → Next Step</strong>
+                      <p>
+                        While structurally slim, stacking flat butt-jointed foam strips still read like "cardboard
+                        linkage bars." Unlocking genuine foam-core modelmaking craft — kerf bends, peeled rabbets,
+                        and hidden low-temp hot glue — could elevate the lamp into a true sculptural studio object.
+                      </p>
+                    </div>
+                  </div>
+                  <div class="stage-gallery">
+                    <figure class="figure-card span-2">
+                      <button type="button" class="figure-btn" data-lightbox-src="https://res.cloudinary.com/do7oi2ioy/image/upload/v1795981098/casey-site/casey-site/making/foamcore_ai/evolution/concepts_01_lineup_overview.jpg" data-lightbox-title="Concepts B, C & D — Central-Wrist Lineup" data-lightbox-caption="Side-by-side comparison of three V6-inspired 9 mm central-spine foam-core architectures.">
+                        <img src="https://res.cloudinary.com/do7oi2ioy/image/upload/v1795981098/casey-site/casey-site/making/foamcore_ai/evolution/concepts_01_lineup_overview.jpg" alt="Lineup of Concepts B, C, and D slim central-wrist lamps" loading="lazy">
+                      </button>
+                      <figcaption>Slim central-wrist exploration lineup (Concepts B, C &amp; D)</figcaption>
+                    </figure>
+                    <figure class="figure-card span-2">
+                      <button type="button" class="figure-btn" data-lightbox-src="https://res.cloudinary.com/do7oi2ioy/image/upload/v1795981104/casey-site/casey-site/making/foamcore_ai/evolution/concepts_02_wrist_macro_BCD.jpg" data-lightbox-title="9 mm Double-Shear Central Wrist Macro" data-lightbox-caption="Close-up comparing central wrist articulation and open-sky micro LED reach across B, C, and D.">
+                        <img src="https://res.cloudinary.com/do7oi2ioy/image/upload/v1795981104/casey-site/casey-site/making/foamcore_ai/evolution/concepts_02_wrist_macro_BCD.jpg" alt="Close-up macro of the 9 mm central wrist joints across Concepts B, C, and D" loading="lazy">
+                      </button>
+                      <figcaption>9 mm central double-shear clevis wrist macro study</figcaption>
+                    </figure>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- STAGE 4 -->
+            <div role="tabpanel" aria-labelledby="tab-s4" hidden="until-found">
+              <div class="panel-inner">
+                <div class="stage-grid">
+                  <div class="stage-copy">
+                    <div class="stage-meta">
+                      <span class="badge badge-navy">Stage 04</span>
+                      <span class="badge badge-brass">Foam-Core Industrial Designer Studio</span>
+                    </div>
+                    <h3>Concepts E, F &amp; G — Mastering Foam-Core Craft Hacks</h3>
+                    <p>
+                      A specialist foam-core industrial design review introduced four authentic architectural
+                      modelmaking techniques — <strong>parallel half-cut kerf bending</strong>,
+                      <strong>peeled 3&nbsp;mm rabbet corners</strong> (zero exposed polystyrene edges),
+                      <strong>perpendicular T-beam keel locking</strong>, and <strong>hidden low-temp hot-glue fillets</strong>:
+                    </p>
+                    <p>
+                      <strong>Concept E (<code>KUMIKO-FOLD</code>)</strong> produced the cleanest seamless rabbeted
+                      90° crown and crisp 11-panel origami wing-pleated drafting canopy.
+                      <strong>Concept F (<code>CYGNE</code>)</strong> delivered a breathtaking continuous kerf-bent
+                      sweeping ribbon arch locked by a curved internal keel rising out of a seamless stadium pill base.
+                      <strong>Concept G (<code>ATELIER PRISM</code>)</strong> explored folded triangular prism spars.
+                    </p>
+                    <div class="decision-box">
+                      <strong>Winning Synthesis Decision</strong>
+                      <p>
+                        Combine <strong>Concept F's sweeping kerf-bent arch &amp; pill monolith base</strong> with
+                        <strong>Concept E's seamless rabbeted crown &amp; crisp wing-pleated drafting hood</strong>
+                        via an integrated central wrist tongue.
+                      </p>
+                    </div>
+                  </div>
+                  <div class="stage-gallery">
+                    <figure class="figure-card span-2">
+                      <button type="button" class="figure-btn" data-lightbox-src="https://res.cloudinary.com/do7oi2ioy/image/upload/v1795981100/casey-site/casey-site/making/foamcore_ai/evolution/id_01_lineup_EFG.jpg" data-lightbox-title="ID Foam-Core Studio — Concepts E, F & G Lineup" data-lightbox-caption="Three industrial-design foam-core concepts showcasing peeled rabbets (E), kerf-bent sweeping arch (F), and V-groove prism spars (G).">
+                        <img src="https://res.cloudinary.com/do7oi2ioy/image/upload/v1795981100/casey-site/casey-site/making/foamcore_ai/evolution/id_01_lineup_EFG.jpg" alt="Studio lineup of Concepts E, F, and G foam-core lamps" loading="lazy">
+                      </button>
+                      <figcaption>ID studio lineup — Concepts E, F &amp; G</figcaption>
+                    </figure>
+                    <figure class="figure-card">
+                      <button type="button" class="figure-btn" data-lightbox-src="https://res.cloudinary.com/do7oi2ioy/image/upload/v1795981106/casey-site/casey-site/making/foamcore_ai/evolution/id_02_concept_E_kumiko_fold.jpg" data-lightbox-title="Concept E — KUMIKO-FOLD (Source of Drafting Hood)" data-lightbox-caption="Donor of the seamless rabbeted 90-degree foam crown and 11-panel wing-pleated origami canopy.">
+                        <img src="https://res.cloudinary.com/do7oi2ioy/image/upload/v1795981106/casey-site/casey-site/making/foamcore_ai/evolution/id_02_concept_E_kumiko_fold.jpg" alt="Concept E KUMIKO-FOLD lamp render" loading="lazy">
+                      </button>
+                      <figcaption>Concept E — Drafting hood donor</figcaption>
+                    </figure>
+                    <figure class="figure-card">
+                      <button type="button" class="figure-btn" data-lightbox-src="https://res.cloudinary.com/do7oi2ioy/image/upload/v1795981107/casey-site/casey-site/making/foamcore_ai/evolution/id_03_concept_F_cygne_hero.jpg" data-lightbox-title="Concept F — CYGNE (Source of Arch & Pill Base)" data-lightbox-caption="Donor of the seamless kerf-bent stadium pill base, sweeping 32 mm ribbon arch, and internal locking keel.">
+                        <img src="https://res.cloudinary.com/do7oi2ioy/image/upload/v1795981107/casey-site/casey-site/making/foamcore_ai/evolution/id_03_concept_F_cygne_hero.jpg" alt="Concept F CYGNE sweeping arch lamp render" loading="lazy">
+                      </button>
+                      <figcaption>Concept F — Arch &amp; base donor</figcaption>
+                    </figure>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- STAGE 5 -->
+            <div role="tabpanel" aria-labelledby="tab-s5" hidden="until-found">
+              <div class="panel-inner">
+                <div class="stage-grid">
+                  <div class="stage-copy">
+                    <div class="stage-meta">
+                      <span class="badge badge-navy">Stage 05</span>
+                      <span class="badge badge-green">Production Release — V3.1</span>
+                    </div>
+                    <h3>CYGNE-DRAFT V3.0 → Critical Review &amp; V3.1 Positive Locators</h3>
+                    <p>
+                      <strong>V3.0</strong> successfully unified Concept F's kerf-bent support with Concept E's
+                      origami hood on a single A4 foam sheet (<code>8/8</code> automated geometry and stability checks passed).
+                    </p>
+                    <p>
+                      A <strong>critical mechanical review</strong> then identified two high-leverage DFM improvements:
+                      (1) butt-glued clevis ears lacked a positive locator into crown wrap <code>H1</code>, and
+                      (2) surface-gluing the arch foot onto base top <code>B1</code> relied solely on paper-skin peel strength.
+                    </p>
+                    <div class="decision-box">
+                      <strong>V3.1 Production Resolution</strong>
+                      <p>
+                        Engineered integral <code>6.5&nbsp;×&nbsp;6.0&nbsp;mm</code> tenons on <code>E1/E2</code> passing
+                        through twin mortise slots in <code>H1</code> to stop on <code>H2</code>; added twin flush spine
+                        tenons (<code>K1 → F1</code>) and twin downward base through-tenons (<code>K1 → F1 → B1</code>) reinforced by
+                        <strong>4 base brass split pins</strong> (<code>J_TAB1/2</code> hidden cross-locks + <code>J_FOOT</code> visible clamps).
+                      </p>
+                    </div>
+                  </div>
+                  <div class="stage-gallery">
+                    <figure class="figure-card span-2">
+                      <button type="button" class="figure-btn" data-lightbox-src="https://res.cloudinary.com/do7oi2ioy/image/upload/v1795981090/casey-site/casey-site/making/foamcore_ai/renders/cygne_draft_01_hero2.jpg" data-lightbox-title="CYGNE-DRAFT V3.1 — Production Hero" data-lightbox-caption="Final V3.1 positively-located hybrid lamp with all cutting and assembly plans displayed on the studio pinboard.">
+                        <img src="https://res.cloudinary.com/do7oi2ioy/image/upload/v1795981090/casey-site/casey-site/making/foamcore_ai/renders/cygne_draft_01_hero2.jpg" alt="Final CYGNE-DRAFT V3.1 lamp hero shot on cutting mat" loading="lazy">
+                      </button>
+                      <figcaption>Final CYGNE-DRAFT V3.1 hero with studio plan backdrop</figcaption>
+                    </figure>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         3. V3.1 CRITICAL REVIEW — POSITIVE MECHANICAL JOINERY & SPECS
+         =================================================================== -->
+    <section id="joinery" class="section section-alt" aria-labelledby="joinery-heading">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">Critical Review Engineering Upgrades</p>
+            <h2 id="joinery-heading">Zero-Guesswork Mortise-and-Tenon &amp; Split-Pin Architecture</h2>
+            <p class="section-desc">
+              Every structural interface in V3.1 self-locates in 3D before a drop of low-temp hot glue is applied,
+              eliminating scrap spacers and surface-peel failure modes during student assembly.
+            </p>
+          </div>
+        </div>
+
+        <div class="cards-3" style="margin-block-end: 2rem;">
+          <article class="detail-card">
+            <button type="button" class="figure-btn" data-lightbox-src="https://res.cloudinary.com/do7oi2ioy/image/upload/v1795981108/casey-site/casey-site/making/foamcore_ai/renders/cygne_draft_02_wrist_hood_macro.jpg" data-lightbox-title="V3.1 Crown Mortise-and-Tenon + 1-Pin Central Wrist" data-lightbox-caption="Integral 6.5 × 6.0 mm tenons on E1 & E2 pass through H1's rear mortise slots and register directly against H2 inside the hollow rabbeted crown.">
+              <img src="https://res.cloudinary.com/do7oi2ioy/image/upload/v1795981108/casey-site/casey-site/making/foamcore_ai/renders/cygne_draft_02_wrist_hood_macro.jpg" alt="Macro of CYGNE-DRAFT V3.1 wrist brass split pin, rabbeted crown, tenoned ears, and open-sky knurled micro LED" loading="lazy">
+            </button>
+            <div class="detail-body">
+              <span class="badge badge-blue">E1 / E2 → H1 → H2</span>
+              <h3>Self-Spacing Tenoned Clevis Ears</h3>
+              <p>
+                <code>H1</code> (<code>60 × 30 mm</code> exact rabbeted U-wrap) cuts twin <code>6.0 × 3.0 mm</code> vertical
+                mortise slots separated by a solid 3.0&nbsp;mm foam bridge. Integral forward tenons on
+                <code>E1</code> &amp; <code>E2</code> pass cleanly through the rear wall and register dead-flush
+                against <code>H2</code> (<code>23 × 23 mm</code>, 45° LED grip plate) — automatic squareness and zero slop.
+              </p>
+            </div>
+          </article>
+
+          <article class="detail-card">
+            <button type="button" class="figure-btn" data-lightbox-src="https://res.cloudinary.com/do7oi2ioy/image/upload/v1795981108/casey-site/casey-site/making/foamcore_ai/renders/cygne_draft_03_base_and_spine_detail.jpg" data-lightbox-title="V3.1 Base Anchor: Twin Through-Tenons + 4 Brass Split Pins" data-lightbox-caption="K1 plunges twin 6.0 × 12.0 mm through-tenons through F1 and B1 (cross-pinned underneath by J_TAB1/2), flanked by two gleaming J_FOOT hold-down brass split pins.">
+              <img src="https://res.cloudinary.com/do7oi2ioy/image/upload/v1795981108/casey-site/casey-site/making/foamcore_ai/renders/cygne_draft_03_base_and_spine_detail.jpg" alt="Close-up of CYGNE-DRAFT V3.1 base anchor showing two brass split pins straddling the central locking keel and kerf ribs" loading="lazy">
+            </button>
+            <div class="detail-body">
+              <span class="badge badge-brass">K1 → F1 → B1 (+ 4 Base Pins)</span>
+              <h3>Pinned Through-Tenon Spine Anchor</h3>
+              <p>
+                <code>K1</code> plugs two flush <code>8.0 × 3.0 mm</code> tenons into <code>F1</code>'s straight
+                spine, then drops two downward through-tenons cleanly through <code>F1</code> and <code>B1</code>
+                (<code>6.0 mm</code> into the pill cavity). Two hidden brass pins (<code>J_TAB1/2</code>) cross-lock the tenons beneath
+                <code>B1</code> while two visible brass pins (<code>J_FOOT</code>) clamp the arch wings down.
+              </p>
+            </div>
+          </article>
+
+          <article class="detail-card">
+            <button type="button" class="figure-btn" data-lightbox-src="https://res.cloudinary.com/do7oi2ioy/image/upload/v1795981109/casey-site/casey-site/making/foamcore_ai/renders/cygne_draft_04_rear_keel_detail.jpg" data-lightbox-title="V3.1 Architectural Profile — Kerf-Bent Arch & Hollow Pill Base" data-lightbox-caption="Full side-3/4 profile highlighting the continuous kerf-bent ribbon arch, curved T-beam locking keel, B_WRAP side seam, and studio backdrop plans.">
+              <img src="https://res.cloudinary.com/do7oi2ioy/image/upload/v1795981109/casey-site/casey-site/making/foamcore_ai/renders/cygne_draft_04_rear_keel_detail.jpg" alt="Side profile render of CYGNE-DRAFT V3.1 lamp on cutting mat showing kerf-bent arch and locking keel" loading="lazy">
+            </button>
+            <div class="detail-body">
+              <span class="badge badge-mat">Hollow Pill Base + 25 g Ballast</span>
+              <h3>Seamless Monolith &amp; Clean Order</h3>
+              <p>
+                Stage 2 pins <code>K1</code> &amp; <code>F1</code> mechanically through <code>B1</code> while the
+                underside is wide open. Stage 3 then wraps kerf-bent walls <code>B_WRAP1/2</code> around sole plate
+                <code>B2</code> (carrying 3× hidden M20 steel washers) and caps flush with <code>B1</code> — hiding
+                all tenon locks and glue fillets completely inside.
+              </p>
+            </div>
+          </article>
+        </div>
+
+        <!-- VERIFIED ENGINEERING TABLE -->
+        <div tabindex="0" role="region" aria-labelledby="specs-caption" class="table-wrapper">
+          <table class="data-table specs-table">
+            <caption id="specs-caption">Verified V3.1 Engineering, Kinematics &amp; Stability Audit (verification_report.json)</caption>
+            <thead>
+              <tr>
+                <th scope="col">Engineering Parameter</th>
+                <th scope="col">Verified V3.1 Value</th>
+                <th scope="col">Requirement / Spec</th>
+                <th scope="col">Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Overall Height / Desk Clearance</th>
+                <td class="num">201.9 mm / 151.4 mm</td>
+                <td>180–220 mm desk scale; ≥ 135 mm under lip</td>
+                <td><span class="status-pass">✓ PASS</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Open-Sky LED Switch Clearance</th>
+                <td class="num">36.2 mm (4.5 mm proud)</td>
+                <td>≥ 20 mm pinch-twist reach back to arch tip</td>
+                <td><span class="status-pass">✓ PASS</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Arch Ribbon Unfolded Length (F1)</th>
+                <td class="num">282.71 × 32.0 mm</td>
+                <td>≤ 284 mm (fits 297 mm A4 width cleanly)</td>
+                <td><span class="status-pass">✓ PASS</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Origami Canopy Flat Net (SH1)</th>
+                <td class="num">127.88 × 145.59 mm (0.000 mm err)</td>
+                <td>1-piece developable 11-panel net on A4 card</td>
+                <td><span class="status-pass">✓ PASS</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Lamp Mass (Unweighted / Weighted)</th>
+                <td class="num">29.48 g / 54.48 g</td>
+                <td>Incl. 5 brass pins + 25 g hidden M20 washers</td>
+                <td><span class="status-pass">✓ PASS</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Front / Rear Tipping FoS (Weighted)</th>
+                <td class="num">126.61× / 99.0×</td>
+                <td>≥ 4.0× weighted (54.91× unweighted)</td>
+                <td><span class="status-pass">✓ PASS</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Central Wrist Holding FoS (J_WRIST)</th>
+                <td class="num">6.78× (2.66 vs 18.0 N·mm)</td>
+                <td>≥ 4.0× non-droop double-shear brass pin clevis</td>
+                <td><span class="status-pass">✓ PASS</span></td>
+              </tr>
+              <tr>
+                <th scope="row">A4 Sheet Material Utilization</th>
+                <td class="num">63.3% Foam / 17.2% Paper</td>
+                <td>10 foam parts on 1× A4 (8× A4 per A1 board)</td>
+                <td><span class="status-pass">✓ PASS</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         4. INTERACTIVE 1:1 CUTTING PLANS & ILLUSTRATED ASSEMBLY PLANS
+         =================================================================== -->
+    <section id="plans" class="section" aria-labelledby="plans-heading">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">Ready-to-Print Studio Documentation</p>
+            <h2 id="plans-heading">1:1 Cutting Plan &amp; Double-Sided Assembly Guide</h2>
+            <p class="section-desc">
+              Print the Cutting Plan at <strong>100% / Actual Size</strong> (verify the 100&nbsp;mm calibration bar
+              with a steel ruler before making a single cut) and print the Assembly Plan double-sided on A4.
+            </p>
+          </div>
+          <div style="display:flex; gap:0.65rem; flex-wrap:wrap;">
+            <a class="btn btn-outline-dark" href="assets/plans/sheet1_foamcore_3mm_A4.svg" target="_blank" rel="noopener">Sheet 1 SVG</a>
+            <a class="btn btn-outline-dark" href="assets/plans/sheet2_paper_canopy_A4.svg" target="_blank" rel="noopener">Sheet 2 SVG</a>
+            <a class="btn btn-primary" href="https://res.cloudinary.com/do7oi2ioy/raw/upload/v1795981092/casey-site/making/foamcore_ai/plans/CYGNE_DRAFT_Cutting_Plan_A4_1to1.pdf" target="_blank" rel="noopener">Full Cutting PDF</a>
+          </div>
+        </div>
+
+        <div class="legend-bar" aria-label="Cutting plan line color key">
+          <span class="legend-item"><span class="swatch-line" aria-hidden="true"></span> Solid Black / Gray: Cut Through (90° straight)</span>
+          <span class="legend-item"><span class="swatch-line swatch-kerf" aria-hidden="true"></span> Blue Dashed: Half-Cut Kerf ONLY (keep outer paper intact)</span>
+          <span class="legend-item"><span class="swatch-rabbet" aria-hidden="true"></span> Blue Shaded: Peel 3 mm Rabbet Core</span>
+          <span class="legend-item"><span class="swatch-pin" aria-hidden="true"></span> Orange +: Poke Ø2 mm Split-Pin Hole</span>
+        </div>
+
+        <div class="tabs-shell" data-tabs="plans">
+          <div class="tablist" focusgroup="tablist nomemory" role="tablist" aria-label="Technical sheets">
+            <button type="button" role="tab" id="tab-p1" aria-selected="true" focusgroupstart>Sheet 1 · Foam Core (1:1)</button>
+            <button type="button" role="tab" id="tab-p2" aria-selected="false">Sheet 2 · Origami Canopy (1:1)</button>
+            <button type="button" role="tab" id="tab-p3" aria-selected="false">Assembly Plan · Page 1</button>
+            <button type="button" role="tab" id="tab-p4" aria-selected="false">Assembly Plan · Page 2</button>
+          </div>
+
+          <div class="panels-stack">
+            <div role="tabpanel" aria-labelledby="tab-p1" tabindex="0">
+              <div class="panel-inner">
+                <div class="plan-preview-grid">
+                  <figure class="plan-sheet-frame">
+                    <button type="button" class="figure-btn contain-img" data-lightbox-src="https://res.cloudinary.com/do7oi2ioy/image/upload/v1795981110/casey-site/casey-site/making/foamcore_ai/plans/sheet1_foamcore_preview.png" data-lightbox-title="Sheet 1 of 2 — 3 mm Foam Core 1:1 Cutting, Kerf, Rabbet & Mortise Plan" data-lightbox-caption="All 10 straight-cut foam-core parts nested at 63.3% utilization on 1× A4 with exact kerfs, rabbets, mortise slots, and split-pin targets.">
+                      <img src="https://res.cloudinary.com/do7oi2ioy/image/upload/v1795981110/casey-site/casey-site/making/foamcore_ai/plans/sheet1_foamcore_preview.png" alt="Sheet 1 1:1 A4 foam core cutting plan showing all 10 parts, kerf lines, rabbet channels, and mortise slots">
+                    </button>
+                  </figure>
+                  <div>
+                    <h3 style="margin-top:0;">Sheet 1 — 10 Parts on 1× A4 (3 mm Foam Core)</h3>
+                    <ul class="spec-list">
+                      <li><strong>F1 Arch Ribbon (282.7 × 32 mm)</strong>8 heel kerfs (@ 4.5 mm), 22 grand kerfs (@ 5.0 mm), 2× base slots, 2× spine slots, 2× J_FOOT pinholes.</li>
+                      <li><strong>K1 Locking Keel</strong>Twin downward base through-tenons (+ J_TAB1/2 cross-pinholes), twin flush spine tenons, integrated J_WRIST tongue.</li>
+                      <li><strong>B1, B2 &amp; B_WRAP1/2</strong>Seamless 120 × 86 × 18 mm stadium pill base with twin B1 through-tenon slots &amp; 100 mm calibration bar inside B2.</li>
+                      <li><strong>H1 (60×30), H2 (23×23) &amp; E1/E2</strong>Exact 9+3+36+3+9 mm rabbeted crown U-wrap with twin rear ear mortise slots + integral 6.5 mm tenons on E1 &amp; E2.</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div role="tabpanel" aria-labelledby="tab-p2" hidden="until-found">
+              <div class="panel-inner">
+                <div class="plan-preview-grid">
+                  <figure class="plan-sheet-frame">
+                    <button type="button" class="figure-btn contain-img" data-lightbox-src="https://res.cloudinary.com/do7oi2ioy/image/upload/v1795981112/casey-site/casey-site/making/foamcore_ai/plans/sheet2_canopy_preview.png" data-lightbox-title="Sheet 2 of 2 — 160 gsm Origami Drafting Canopy & Wrist Washers (1:1)" data-lightbox-caption="Exact 0.000 mm-error developable 11-panel origami net printed directly onto warm-cream A4 card so guidelines hide inside.">
+                      <img src="https://res.cloudinary.com/do7oi2ioy/image/upload/v1795981112/casey-site/casey-site/making/foamcore_ai/plans/sheet2_canopy_preview.png" alt="Sheet 2 1:1 A4 origami drafting canopy net and four friction washers" loading="lazy">
+                    </button>
+                  </figure>
+                  <div>
+                    <h3 style="margin-top:0;">Sheet 2 — 1-Piece Origami Canopy &amp; Washers</h3>
+                    <ul class="spec-list">
+                      <li><strong>Zero-Error Developable Net (SH1)</strong>Mathematically unfolded 11 planar facets (Front Visor, 9 mm Anti-Glare Brow Lip, 4-facet L/R Wings, Rear Baffle).</li>
+                      <li><strong>Guidelines Vanish Inside</strong>Print directly onto 160 gsm warm-cream card; score blue dashed lines FIRST, then fold every crease UPWARD toward printed face.</li>
+                      <li><strong>W1–W4 Wrist Friction Washers</strong>2 octagonal cream washers cushion the 9 mm double-shear brass pin at J_WRIST (+ 2 spares included).</li>
+                      <li><strong>Workshop Offcut Utility</strong>Spare right-hand cream card provides test-scoring practice and instant 6 × 38 mm LED barrel friction shims.</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div role="tabpanel" aria-labelledby="tab-p3" hidden="until-found">
+              <div class="panel-inner">
+                <div class="plan-preview-grid">
+                  <figure class="plan-sheet-frame">
+                    <button type="button" class="figure-btn contain-img" data-lightbox-src="https://res.cloudinary.com/do7oi2ioy/image/upload/v1795981114/casey-site/casey-site/making/foamcore_ai/plans/assembly_page1_preview.png" data-lightbox-title="CYGNE-DRAFT Assembly Plan — Page 1 of 2" data-lightbox-caption="Finished architecture elevation, per-student BOM, low-temp glue safety rules, and Stages 1–3 (Cut, Pin Through-Tenons, Close Pill Base).">
+                      <img src="https://res.cloudinary.com/do7oi2ioy/image/upload/v1795981114/casey-site/casey-site/making/foamcore_ai/plans/assembly_page1_preview.png" alt="Illustrated Assembly Plan Page 1 showing elevation, BOM, safety rules, and Stages 1 to 3" loading="lazy">
+                    </button>
+                  </figure>
+                  <div>
+                    <h3 style="margin-top:0;">Assembly Page 1 — Cut, Pin Arch &amp; Close Base</h3>
+                    <ul class="spec-list">
+                      <li><strong>Stage 1 (10 min) — Cut, Kerf &amp; Peel</strong>Verify 100 mm scale bars, straight-cut all 10 slotted parts, half-cut blue kerf zones, peel H1's two 3 mm rabbets.</li>
+                      <li><strong>Stage 2 (9 min) — Pin K1 Through F1 &amp; B1</strong>Plug K1's 2 flush spine tenons into F1, drop twin bottom tenons through F1 &amp; B1, lock with 2× J_FOOT + 2× hidden J_TAB1/2 pins!</li>
+                      <li><strong>Stage 3 (7 min) — Close Seamless Pill Base</strong>Glue 25 g ballast washers onto B2, wrap kerfed B_WRAP1/2 walls around B2, and cap flush with B1 + arch assembly.</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div role="tabpanel" aria-labelledby="tab-p4" hidden="until-found">
+              <div class="panel-inner">
+                <div class="plan-preview-grid">
+                  <figure class="plan-sheet-frame">
+                    <button type="button" class="figure-btn contain-img" data-lightbox-src="https://res.cloudinary.com/do7oi2ioy/image/upload/v1795981116/casey-site/casey-site/making/foamcore_ai/plans/assembly_page2_preview.png" data-lightbox-title="CYGNE-DRAFT Assembly Plan — Page 2 of 2" data-lightbox-caption="Stages 4–6 (Rabbeted Crown & Tenoned Ears, Origami Canopy, Wrist Pin & LED), 10-second rescue fixes, and 45–50 min studio schedule.">
+                      <img src="https://res.cloudinary.com/do7oi2ioy/image/upload/v1795981116/casey-site/casey-site/making/foamcore_ai/plans/assembly_page2_preview.png" alt="Illustrated Assembly Plan Page 2 showing Stages 4 to 6, rescue fixes, and 45 to 50 minute timeline" loading="lazy">
+                    </button>
+                  </figure>
+                  <div>
+                    <h3 style="margin-top:0;">Assembly Page 2 — Crown, Hood, Wrist &amp; Schedule</h3>
+                    <ul class="spec-list">
+                      <li><strong>Stage 4 (7 min) — Rabbeted Crown &amp; Tenoned Ears</strong>Fold H1 90°, bond H2 (45° LED core), plug E1/E2 tenons through H1's rear slots until they stop flush on H2.</li>
+                      <li><strong>Stage 5 (9 min) — Fold &amp; Bond Canopy (SH1)</strong>Score first, fold upward, close rear seam + brow lip tabs, tuck 4 top crown tabs hidden inside H1's skirt.</li>
+                      <li><strong>Stage 6 (5 min) — Wrist Pin &amp; Lights-Off Critique</strong>Thread 1 brass pin through W1 → E1 → K1 → E2 → W2, press-fit Ø11×15 mm micro LED 4.5 mm proud, twist ON!</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         5. PRODUCTION ANALYSIS & INTERACTIVE COHORT BOM CALCULATOR
+         =================================================================== -->
+    <section id="production" class="section section-alt" aria-labelledby="production-heading">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">Production Analysis &amp; Workshop Logistics</p>
+            <h2 id="production-heading">Interactive Cohort Procurement &amp; Yield Planner</h2>
+            <p class="section-desc">
+              Standard <code>A1</code> (<code>594 × 841 mm</code>) studio foam-core boards guillotine into <strong>exactly
+              8× A4 blanks with &lt; 0.2% trim waste</strong>. Select a cohort size to calculate ready-to-order
+              stock quantities (including +10% material buffer and spare brass split pins).
+            </p>
+          </div>
+          <a class="btn btn-outline-dark" href="assets/docs/PRODUCTION_ANALYSIS.md" target="_blank" rel="noopener">Full Production Report (MD)</a>
+        </div>
+
+        <div class="cohort-controls">
+          <div class="cohort-buttons" role="group" aria-label="Preset cohort sizes">
+            <button type="button" class="cohort-btn" data-cohort="1" aria-pressed="false">1 Student</button>
+            <button type="button" class="cohort-btn" data-cohort="30" aria-pressed="true">30 Students</button>
+            <button type="button" class="cohort-btn" data-cohort="60" aria-pressed="false">60 Students</button>
+            <button type="button" class="cohort-btn" data-cohort="100" aria-pressed="false">100 Students</button>
+          </div>
+          <label class="cohort-input-wrap" for="custom-cohort">
+            Custom Class Size:
+            <input id="custom-cohort" type="number" min="1" max="500" value="30" inputmode="numeric">
+          </label>
+        </div>
+
+        <div tabindex="0" role="region" aria-labelledby="bom-caption" class="table-wrapper">
+          <table class="data-table bom-table">
+            <caption id="bom-caption">Procurement Bill of Materials — <span id="bom-cohort-label">30 Students</span></caption>
+            <thead>
+              <tr>
+                <th scope="col">Consumable Item</th>
+                <th scope="col">Workshop Specification</th>
+                <th scope="col">Order Quantity</th>
+                <th scope="col">Est. Budget (USD / GBP)</th>
+              </tr>
+            </thead>
+            <tbody id="bom-body">
+              <!-- Populated deterministically on load & cohort updates -->
+            </tbody>
+            <tfoot>
+              <tr>
+                <th scope="row" colspan="2">Total Estimated Consumables (incl. buffer &amp; spares)</th>
+                <td id="bom-per-student" class="num">$1.77 / £1.43 ea</td>
+                <td id="bom-total" class="num">$57 / £47</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         6. PHYSICAL TEST-BUILD PHOTO LOG (HOLDING SLOTS ON CUTTING MAT!)
+         =================================================================== -->
+    <section id="test-build" class="section section-mat" aria-labelledby="build-heading">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">Empirical Prototype Validation</p>
+            <h2 id="build-heading">Physical Test-Build Photo Log (Holding Slots)</h2>
+            <p class="section-desc">
+              Reserved studio slots for the first hands-on prototype build. Drop finished photographs into
+              <code>showcase/assets/test_build_photos/</code> using the filename badge in each slot to auto-populate,
+              or click <strong>Preview Photo</strong> on any card to test-fit images locally in your browser.
+            </p>
+          </div>
+          <span class="pill-tag pill-brass">0 / 6 Photos Logged · Ready for Build</span>
+        </div>
+
+        <div class="build-grid" id="build-grid">
+          <article class="photo-slot" data-slot-file="assets/test_build_photos/01_kit_cutouts.jpg">
+            <div class="slot-stage">
+              <div class="slot-placeholder-art">
+                <span class="slot-num">BUILD 01</span>
+                <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                  <path d="M4 7h3l2-2h6l2 2h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1Z"/>
+                  <circle cx="12" cy="13" r="3.5"/>
+                </svg>
+                <div style="font-size:0.82rem; font-weight:600;">Awaiting Test-Build Photo</div>
+                <span class="slot-file-hint">01_kit_cutouts.jpg</span>
+              </div>
+            </div>
+            <div class="slot-meta">
+              <h3>Uncut A4 Kit &amp; 10 Slotted Parts</h3>
+              <p>Verify 100.0 mm calibration bar accuracy, crisp 90° knife cuts, and intact outer skins after kerfing &amp; rabbet peeling.</p>
+              <div class="slot-actions">
+                <label class="slot-qc-label"><input type="checkbox"> Scale &amp; cuts verified</label>
+                <label class="upload-pill">Preview Photo<input type="file" accept="image/*" aria-label="Preview photo for Build 01"></label>
+              </div>
+            </div>
+          </article>
+
+          <article class="photo-slot" data-slot-file="assets/test_build_photos/02_kerf_and_keel.jpg">
+            <div class="slot-stage">
+              <div class="slot-placeholder-art">
+                <span class="slot-num">BUILD 02</span>
+                <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                  <path d="M4 7h3l2-2h6l2 2h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1Z"/>
+                  <circle cx="12" cy="13" r="3.5"/>
+                </svg>
+                <div style="font-size:0.82rem; font-weight:600;">Awaiting Test-Build Photo</div>
+                <span class="slot-file-hint">02_kerf_and_keel.jpg</span>
+              </div>
+            </div>
+            <div class="slot-meta">
+              <h3>Kerf-Bent Arch &amp; Spine Tenon Lock</h3>
+              <p>Document <code>F1</code> bending smoothly over fingers, <code>K1</code>'s twin flush spine tenons seating cleanly, and rigid T-beam stiffness.</p>
+              <div class="slot-actions">
+                <label class="slot-qc-label"><input type="checkbox"> Smooth bend, zero split</label>
+                <label class="upload-pill">Preview Photo<input type="file" accept="image/*" aria-label="Preview photo for Build 02"></label>
+              </div>
+            </div>
+          </article>
+
+          <article class="photo-slot" data-slot-file="assets/test_build_photos/03_base_tenons_pinned.jpg">
+            <div class="slot-stage">
+              <div class="slot-placeholder-art">
+                <span class="slot-num">BUILD 03</span>
+                <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                  <path d="M4 7h3l2-2h6l2 2h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1Z"/>
+                  <circle cx="12" cy="13" r="3.5"/>
+                </svg>
+                <div style="font-size:0.82rem; font-weight:600;">Awaiting Test-Build Photo</div>
+                <span class="slot-file-hint">03_base_tenons_pinned.jpg</span>
+              </div>
+            </div>
+            <div class="slot-meta">
+              <h3>Pinned Base Through-Tenons (Underside B1)</h3>
+              <p>Capture <code>K1</code>'s protruding twin tenons cross-pinned beneath <code>B1</code> with <code>J_TAB1/2</code> &amp; splayed <code>J_FOOT</code> legs before sealing base.</p>
+              <div class="slot-actions">
+                <label class="slot-qc-label"><input type="checkbox"> Zero-pullout lock OK</label>
+                <label class="upload-pill">Preview Photo<input type="file" accept="image/*" aria-label="Preview photo for Build 03"></label>
+              </div>
+            </div>
+          </article>
+
+          <article class="photo-slot" data-slot-file="assets/test_build_photos/04_crown_mortise_ears.jpg">
+            <div class="slot-stage">
+              <div class="slot-placeholder-art">
+                <span class="slot-num">BUILD 04</span>
+                <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                  <path d="M4 7h3l2-2h6l2 2h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1Z"/>
+                  <circle cx="12" cy="13" r="3.5"/>
+                </svg>
+                <div style="font-size:0.82rem; font-weight:600;">Awaiting Test-Build Photo</div>
+                <span class="slot-file-hint">04_crown_mortise_ears.jpg</span>
+              </div>
+            </div>
+            <div class="slot-meta">
+              <h3>Rabbeted Crown &amp; Tenoned Ears Fit</h3>
+              <p>Check zero-exposed-foam 90° corners on <code>H1</code>, concentric 0°/45° LED grip with <code>H2</code>, and self-spaced <code>E1/E2</code> clevis gap.</p>
+              <div class="slot-actions">
+                <label class="slot-qc-label"><input type="checkbox"> 3.0 mm gap dead-square</label>
+                <label class="upload-pill">Preview Photo<input type="file" accept="image/*" aria-label="Preview photo for Build 04"></label>
+              </div>
+            </div>
+          </article>
+
+          <article class="photo-slot" data-slot-file="assets/test_build_photos/05_origami_canopy_led.jpg">
+            <div class="slot-stage">
+              <div class="slot-placeholder-art">
+                <span class="slot-num">BUILD 05</span>
+                <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                  <path d="M4 7h3l2-2h6l2 2h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1Z"/>
+                  <circle cx="12" cy="13" r="3.5"/>
+                </svg>
+                <div style="font-size:0.82rem; font-weight:600;">Awaiting Test-Build Photo</div>
+                <span class="slot-file-hint">05_origami_canopy_led.jpg</span>
+              </div>
+            </div>
+            <div class="slot-meta">
+              <h3>Origami Canopy Fold &amp; Open-Sky LED</h3>
+              <p>Verify clean unmarked cream exterior folds, hidden crown tabs, smooth <code>J_WRIST</code> pitch hold, and effortless pinch-twist LED access.</p>
+              <div class="slot-actions">
+                <label class="slot-qc-label"><input type="checkbox"> Pitch holds −35°..+35°</label>
+                <label class="upload-pill">Preview Photo<input type="file" accept="image/*" aria-label="Preview photo for Build 05"></label>
+              </div>
+            </div>
+          </article>
+
+          <article class="photo-slot" data-slot-file="assets/test_build_photos/06_hero_lit.jpg">
+            <div class="slot-stage">
+              <div class="slot-placeholder-art">
+                <span class="slot-num">BUILD 06</span>
+                <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                  <path d="M4 7h3l2-2h6l2 2h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1Z"/>
+                  <circle cx="12" cy="13" r="3.5"/>
+                </svg>
+                <div style="font-size:0.82rem; font-weight:600;">Awaiting Test-Build Photo</div>
+                <span class="slot-file-hint">06_hero_lit.jpg</span>
+              </div>
+            </div>
+            <div class="slot-meta">
+              <h3>Physical Hero — Lights-Off Critique</h3>
+              <p>Final side-by-side comparison of the illuminated physical prototype against the Cycles studio hero render + timed build duration.</p>
+              <div class="slot-actions">
+                <label class="slot-qc-label"><input type="checkbox"> Timed ≤ 50 min build</label>
+                <label class="upload-pill">Preview Photo<input type="file" accept="image/*" aria-label="Preview photo for Build 06"></label>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <strong>CYGNE-DRAFT (V3.1-PROD)</strong> · KUMIKO-TRUSS Student Induction Program
+      </div>
+      <div class="footer-links">
+        <a href="https://res.cloudinary.com/do7oi2ioy/raw/upload/v1795981092/casey-site/making/foamcore_ai/plans/CYGNE_DRAFT_Cutting_Plan_A4_1to1.pdf" target="_blank" rel="noopener">Cutting Plan PDF</a>
+        <a href="https://res.cloudinary.com/do7oi2ioy/raw/upload/v1795981095/casey-site/making/foamcore_ai/plans/CYGNE_DRAFT_Assembly_Plan.pdf" target="_blank" rel="noopener">Assembly Plan PDF</a>
+        <a href="assets/docs/PRODUCTION_ANALYSIS.md" target="_blank" rel="noopener">Production Analysis</a>
+        <a href="assets/docs/verification_report.json" target="_blank" rel="noopener">Verification JSON</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================================
+       NATIVE ACCESSIBLE IMAGE LIGHTBOX (<dialog closedby="any">)
+       MANDATORY: No role="dialog" or aria-modal; native modal provides both.
+       ========================================================================= -->
+  <dialog id="lightbox" closedby="any" aria-labelledby="lightbox-title">
+    <div class="lightbox-bar">
+      <h1 id="lightbox-title">Image Preview</h1>
+      <form method="dialog">
+        <button type="submit" class="lightbox-close" autofocus>Close (Esc)</button>
+      </form>
+    </div>
+    <div class="lightbox-media">
+      <img id="lightbox-img" src="" alt="">
+    </div>
+    <div class="lightbox-foot" id="lightbox-caption"></div>
+  </dialog>
+
+  <script>
+    (() => {
+      /* -----------------------------------------------------------------------
+         1. ACCESSIBLE TABS (focusgroup + hidden="until-found" + beforematch
+            + progressive keyboard fallback when native focusgroup is absent)
+         ----------------------------------------------------------------------- */
+      const hasNativeFocusgroup = Object.hasOwn(HTMLElement.prototype, 'focusGroup');
+
+      document.querySelectorAll('[data-tabs]').forEach((shell) => {
+        const tabs = Array.from(shell.querySelectorAll('[role="tab"]'));
+        const panels = Array.from(shell.querySelectorAll(':scope > .panels-stack > [role="tabpanel"]'));
+
+        function selectTab(targetTab, moveFocus = false) {
+          tabs.forEach((tab, idx) => {
+            const isSelected = tab === targetTab;
+            tab.setAttribute('aria-selected', String(isSelected));
+            tab.toggleAttribute('focusgroupstart', isSelected);
+            if (!hasNativeFocusgroup) {
+              tab.tabIndex = isSelected ? 0 : -1;
+            }
+            const panel = panels[idx];
+            if (isSelected) {
+              panel.removeAttribute('hidden');
+              panel.tabIndex = 0;
+            } else {
+              panel.setAttribute('hidden', 'until-found');
+              panel.removeAttribute('tabindex');
+            }
+          });
+          targetTab.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+          if (moveFocus) targetTab.focus();
+        }
+
+        // Initialize fallback roving tabindex if native focusgroup isn't present
+        if (!hasNativeFocusgroup) {
+          tabs.forEach((t) => { t.tabIndex = t.getAttribute('aria-selected') === 'true' ? 0 : -1; });
+        }
+
+        tabs.forEach((tab, idx) => {
+          tab.addEventListener('click', () => selectTab(tab));
+          tab.addEventListener('focus', () => selectTab(tab));
+          if (!hasNativeFocusgroup) {
+            tab.addEventListener('keydown', (e) => {
+              let next = null;
+              if (e.key === 'ArrowRight') next = tabs[(idx + 1) % tabs.length];
+              else if (e.key === 'ArrowLeft') next = tabs[(idx - 1 + tabs.length) % tabs.length];
+              else if (e.key === 'Home') next = tabs[0];
+              else if (e.key === 'End') next = tabs[tabs.length - 1];
+              if (next) {
+                e.preventDefault();
+                selectTab(next, true);
+              }
+            });
+          }
+        });
+
+        // Sync tab state when browser find-in-page reveals a hidden="until-found" panel
+        panels.forEach((panel, idx) => {
+          panel.addEventListener('beforematch', () => selectTab(tabs[idx]));
+        });
+
+        // Sync visual progression diagram cards bidirectionally with the evolution tablist
+        if (shell.dataset.tabs === 'evolution') {
+          const progBtns = Array.from(document.querySelectorAll('.prog-step[data-jump-tab]'));
+          const syncProgression = (selectedId) => {
+            progBtns.forEach((btn) => {
+              btn.setAttribute('aria-pressed', String(btn.dataset.jumpTab === selectedId));
+            });
+          };
+          const origSelect = selectTab;
+          selectTab = (targetTab, moveFocus = false) => {
+            origSelect(targetTab, moveFocus);
+            syncProgression(targetTab.id);
+          };
+          progBtns.forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const target = document.getElementById(btn.dataset.jumpTab);
+              if (target) {
+                selectTab(target, false);
+                shell.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+              }
+            });
+          });
+        }
+      });
+
+      /* -----------------------------------------------------------------------
+         2. NATIVE <dialog closedby="any"> LIGHTBOX + SAFARI FALLBACK
+         ----------------------------------------------------------------------- */
+      const lightbox = document.getElementById('lightbox');
+      const lbTitle = document.getElementById('lightbox-title');
+      const lbImg = document.getElementById('lightbox-img');
+      const lbCaption = document.getElementById('lightbox-caption');
+
+      function openLightbox(src, title, caption, alt) {
+        lbTitle.textContent = title || 'Studio Preview';
+        lbImg.src = src;
+        lbImg.alt = alt || title || '';
+        lbCaption.textContent = caption || '';
+        lightbox.showModal();
+      }
+
+      document.addEventListener('click', (e) => {
+        const trigger = e.target.closest('[data-lightbox-src]');
+        if (!trigger) return;
+        const img = trigger.querySelector('img');
+        openLightbox(
+          trigger.dataset.lightboxSrc,
+          trigger.dataset.lightboxTitle,
+          trigger.dataset.lightboxCaption,
+          img ? img.alt : ''
+        );
+      });
+
+      lightbox.addEventListener('close', () => {
+        lightbox.returnValue = '';
+      });
+
+      // Mandatory Safari fallback where <dialog closedby="any"> is not yet supported
+      if (!('closedBy' in HTMLDialogElement.prototype)) {
+        const outside = (e, dlg) => {
+          const r = dlg.getBoundingClientRect();
+          return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+        };
+        let pressedOutside = false;
+        lightbox.addEventListener('pointerdown', (e) => { pressedOutside = outside(e, lightbox); });
+        lightbox.addEventListener('pointerup', (e) => {
+          if (pressedOutside && outside(e, lightbox)) lightbox.close();
+        });
+      }
+
+      /* -----------------------------------------------------------------------
+         3. INTERACTIVE COHORT BOM & PROCUREMENT CALCULATOR
+         ----------------------------------------------------------------------- */
+      const bomBody = document.getElementById('bom-body');
+      const bomLabel = document.getElementById('bom-cohort-label');
+      const bomTotal = document.getElementById('bom-total');
+      const bomPerStudent = document.getElementById('bom-per-student');
+      const cohortBtns = Array.from(document.querySelectorAll('.cohort-btn'));
+      const customInput = document.getElementById('custom-cohort');
+
+      function renderBOM(n) {
+        const students = Math.max(1, Math.min(500, Math.round(Number(n) || 1)));
+        const foamBlanks = Math.ceil(students * 1.1);
+        const a1Boards = students === 1 ? '1 A4 blank' : `${Math.ceil(foamBlanks / 8)} A1 boards (${Math.ceil(foamBlanks / 8) * 8} A4)`;
+        const cardSheets = students === 1 ? 1 : Math.ceil(students * 1.1);
+        const pins = students * 6;
+        const pinBoxes = Math.ceil(pins / 100);
+        const leds = students === 1 ? 1 : Math.ceil(students * 1.1);
+        const glueSticks = Math.max(1, Math.ceil(students * 0.5));
+        const washers = students === 1 ? 3 : Math.ceil(students * 3 * 1.05);
+
+        const rows = [
+          {
+            item: '3 mm White Foam Core',
+            spec: 'A1 (594×841 mm) guillotined 8-up into A4 blanks (+10% buffer)',
+            qty: a1Boards,
+            usd: students === 1 ? 0.55 : Math.ceil(foamBlanks / 8) * 4.40,
+            gbp: students === 1 ? 0.45 : Math.ceil(foamBlanks / 8) * 3.60,
+          },
+          {
+            item: '160 gsm Warm-Cream Card',
+            spec: 'A4 matte card pre-printed with Sheet 2 origami canopy (+10%)',
+            qty: `${cardSheets} sheet${cardSheets === 1 ? '' : 's'}`,
+            usd: cardSheets * 0.06,
+            gbp: cardSheets * 0.05,
+          },
+          {
+            item: '19 mm Brass Split Pins',
+            spec: 'Ø4.6 mm dome head (5 used + 1 spare / student = 6/student)',
+            qty: students === 1 ? '6 pins' : `${pins} pins (${pinBoxes} box${pinBoxes === 1 ? '' : 'es'}/100)`,
+            usd: students === 1 ? 0.12 : pinBoxes * 2.00,
+            gbp: students === 1 ? 0.09 : pinBoxes * 1.60,
+          },
+          {
+            item: 'Ø11 × 15 mm Micro LED',
+            spec: 'Twist-on knurled aluminum 2700K LED w/ 3× LR41 cells (+10%)',
+            qty: `${leds} unit${leds === 1 ? '' : 's'}`,
+            usd: leds * 0.75,
+            gbp: leds * 0.60,
+          },
+          {
+            item: 'Low-Temp Glue Sticks (7 mm)',
+            spec: '115–125 °C EVA low-melt sticks (~0.4 stick/student + buffer)',
+            qty: `${glueSticks} stick${glueSticks === 1 ? '' : 's'}`,
+            usd: glueSticks * 0.12,
+            gbp: glueSticks * 0.10,
+          },
+          {
+            item: 'Steel M20 Ballast Washers',
+            spec: '3× ~8.5 g zinc repair washers per pill base (~25 g total)',
+            qty: `${washers} washers`,
+            usd: washers * 0.06,
+            gbp: washers * 0.05,
+          },
+          {
+            item: 'A4 Template & Handout Prints',
+            spec: 'Sheet 1 bond + double-sided 2-page Assembly Plan per kit',
+            qty: `${students * 2} sheets`,
+            usd: students * 0.06,
+            gbp: students * 0.05,
+          },
+        ];
+
+        bomBody.innerHTML = rows.map((r) => `
+          <tr>
+            <th scope="row">${r.item}</th>
+            <td>${r.spec}</td>
+            <td class="num">${r.qty}</td>
+            <td class="num">$${r.usd.toFixed(2)} / £${r.gbp.toFixed(2)}</td>
+          </tr>
+        `).join('');
+
+        const totUsd = rows.reduce((a, r) => a + r.usd, 0);
+        const totGbp = rows.reduce((a, r) => a + r.gbp, 0);
+        bomLabel.textContent = `${students} Student${students === 1 ? '' : 's'}`;
+        bomTotal.textContent = `$${totUsd.toFixed(2)} / £${totGbp.toFixed(2)}`;
+        bomPerStudent.textContent = `$${(totUsd / students).toFixed(2)} / £${(totGbp / students).toFixed(2)} ea`;
+
+        cohortBtns.forEach((b) => {
+          b.setAttribute('aria-pressed', String(Number(b.dataset.cohort) === students));
+        });
+      }
+
+      cohortBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          customInput.value = btn.dataset.cohort;
+          renderBOM(btn.dataset.cohort);
+        });
+      });
+
+      customInput.addEventListener('input', () => renderBOM(customInput.value));
+      renderBOM(30);
+
+      /* -----------------------------------------------------------------------
+         4. TEST-BUILD PHOTO AUTO-LOAD + LOCAL PREVIEW DROPPER
+         ----------------------------------------------------------------------- */
+      const slots = Array.from(document.querySelectorAll('.photo-slot'));
+
+      function mountSlotImage(slot, url, label) {
+        const stage = slot.querySelector('.slot-stage');
+        let img = stage.querySelector('img.real-photo');
+        if (!img) {
+          img = document.createElement('img');
+          img.className = 'real-photo';
+          stage.appendChild(img);
+        }
+        img.src = url;
+        img.alt = label;
+        img.onclick = () => openLightbox(url, label, 'Physical test-build prototype photograph.', label);
+        const placeholder = stage.querySelector('.slot-placeholder-art');
+        if (placeholder) placeholder.hidden = true;
+        slot.classList.add('has-photo');
+      }
+
+      slots.forEach((slot) => {
+        const expectedPath = slot.dataset.slotFile;
+        const title = slot.querySelector('h3').textContent;
+        // Auto-detect if user has already dropped the photo into test_build_photos/
+        const probe = new Image();
+        probe.onload = () => mountSlotImage(slot, expectedPath, title);
+        probe.src = expectedPath;
+
+        // Allow instant local browser preview via file input
+        const fileInput = slot.querySelector('input[type="file"]');
+        fileInput.addEventListener('change', (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const objUrl = URL.createObjectURL(file);
+          mountSlotImage(slot, objUrl, `${title} (${file.name})`);
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

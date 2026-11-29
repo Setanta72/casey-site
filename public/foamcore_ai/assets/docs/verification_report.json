@@ -1,0 +1,289 @@
+{
+  "project": "CYGNE-DRAFT (V3.1) \u2014 Positively-Located Kerf-Bent Arch + Origami Drafting Hood Lamp",
+  "version": "3.1-PROD",
+  "all_checks_passed": true,
+  "checks": {
+    "overall_height_in_180_220mm": true,
+    "arch_ribbon_fits_A4_297mm": true,
+    "canopy_net_fits_A4_landscape": true,
+    "canopy_exact_seam_match": true,
+    "weighted_front_FoS_ge_4.0": true,
+    "unweighted_front_FoS_ge_1.5": true,
+    "wrist_holding_FoS_ge_4.0": true,
+    "open_sky_led_clearance_ge_20mm": true
+  },
+  "overall_height_mm": 201.9,
+  "desk_clearance_under_hood_mm": 151.4,
+  "open_sky_led_clearance_mm": 36.2,
+  "led_cap_top_xz": [
+    46.61,
+    198.34
+  ],
+  "visor_lip_xz": [
+    96.56,
+    151.43
+  ],
+  "rear_bot_xz": [
+    15.36,
+    162.84
+  ],
+  "mass_unweighted_g": 29.48,
+  "cg_unweighted_xz": [
+    6.12,
+    92.76
+  ],
+  "fos_front_unweighted": 54.91,
+  "fos_rear_unweighted": 99.0,
+  "mass_weighted_g": 54.48,
+  "cg_weighted_xz": [
+    -4.95,
+    52.26
+  ],
+  "fos_front_weighted": 126.61,
+  "fos_rear_weighted": 99.0,
+  "wrist_analysis": {
+    "head_mass_g": 8.94,
+    "lever_arm_mm": 30.28,
+    "static_torque_nmm": 2.66,
+    "clevis_capacity_nmm": 18.0,
+    "holding_fos": 6.78
+  },
+  "material_utilization": {
+    "foam_core_net_mm2": 39489.0,
+    "foam_core_a4_pct": 63.3,
+    "paper_net_mm2": 10748.6,
+    "paper_a4_pct": 17.2,
+    "pill_perimeter_strip_mm": 338.2
+  },
+  "arch": {
+    "seg_lengths_mm": {
+      "anchor": 20.0,
+      "heel_arc": 40.84,
+      "spine": 94.0,
+      "grand_arc": 116.87,
+      "tip": 11.0
+    },
+    "total_unfolded_mm": 282.71,
+    "heel_center_xz": [
+      -24.0,
+      49.5
+    ],
+    "grand_center_xz": [
+      -20.07,
+      146.44
+    ],
+    "apex_z_mm": 201.94,
+    "p4_end_xz": [
+      10.36,
+      192.38
+    ],
+    "j_wrist_xz": [
+      16.86,
+      187.88
+    ],
+    "tenon_pins_xz": [
+      [
+        -18.5,
+        12.2
+      ],
+      [
+        -8.5,
+        12.2
+      ]
+    ],
+    "kerf_heel_s": [
+      24.5,
+      29.0,
+      33.5,
+      38.0,
+      42.5,
+      47.0,
+      51.5,
+      56.0
+    ],
+    "kerf_grand_s": [
+      159.8407044966673,
+      164.8407044966673,
+      169.8407044966673,
+      174.8407044966673,
+      179.8407044966673,
+      184.8407044966673,
+      189.8407044966673,
+      194.8407044966673,
+      199.8407044966673,
+      204.8407044966673,
+      209.8407044966673,
+      214.8407044966673,
+      219.8407044966673,
+      224.8407044966673,
+      229.8407044966673,
+      234.8407044966673,
+      239.8407044966673,
+      244.8407044966673,
+      249.8407044966673,
+      254.8407044966673,
+      259.8407044966673,
+      264.8407044966673
+    ]
+  },
+  "canopy": {
+    "bbox_w_mm": 127.88,
+    "bbox_h_mm": 145.59,
+    "x_min": -63.938791196150376,
+    "x_max": 63.938791196150376,
+    "y_min": -90.54642747998474,
+    "y_max": 55.04345773288535,
+    "area_mm2": 10072.6,
+    "seam_match_error_mm": 0.0
+  },
+  "spec": {
+    "project": "CYGNE-DRAFT (V3.1) \u2014 Positively-Located Kerf-Bent Arch + Origami Drafting Hood Lamp",
+    "version": "3.1-PROD",
+    "units": "mm",
+    "stock": {
+      "foam_t": 3.0,
+      "foam_areal_g_per_mm2": 0.00045,
+      "paper_gsm": 160.0,
+      "paper_areal_g_per_mm2": 0.00016,
+      "brad_leg_len": 19.0,
+      "brad_head_d": 4.6,
+      "brad_mass_g": 0.5,
+      "brad_count_total": 5,
+      "ballast_mass_g": 25.0,
+      "hot_glue_mass_g": 2.5
+    },
+    "led": {
+      "od": 11.0,
+      "height": 15.0,
+      "mass_g": 5.0,
+      "cap_protrusion_mm": 4.5,
+      "grip_square_mm": 10.8
+    },
+    "base": {
+      "shape": "stadium_pill",
+      "length_x": 120.0,
+      "width_y": 86.0,
+      "height_z": 18.0,
+      "wall_h": 15.0,
+      "x_min": -62.0,
+      "x_max": 58.0,
+      "end_r": 43.0,
+      "cx_rear": -19.0,
+      "cx_front": 15.0,
+      "straight_run": 34.0,
+      "kerf_pitch_mm": 4.5,
+      "ballast_x": -18.0,
+      "tenon_slots_x": [
+        [
+          -21.5,
+          -15.5
+        ],
+        [
+          -11.5,
+          -5.5
+        ]
+      ],
+      "tenon_drop_below_b1_mm": 6.0,
+      "tenon_pin_z_mm": 12.2,
+      "foot_pins_xy": [
+        [
+          -13.5,
+          -10.5
+        ],
+        [
+          -13.5,
+          10.5
+        ]
+      ]
+    },
+    "arch": {
+      "width_y": 32.0,
+      "anchor_x0": -4.0,
+      "anchor_x1": -24.0,
+      "anchor_z": 19.5,
+      "heel_center_xz": [
+        -24.0,
+        49.5
+      ],
+      "heel_r": 30.0,
+      "heel_sweep_deg": 78.0,
+      "spine_len": 94.0,
+      "spine_tenons_s": [
+        [
+          24.0,
+          32.0
+        ],
+        [
+          62.0,
+          70.0
+        ]
+      ],
+      "grand_r": 54.0,
+      "grand_sweep_deg": 124.0,
+      "tip_len": 11.0,
+      "keel_depth_mm": 14.0,
+      "keel_end_depth_mm": 8.0
+    },
+    "wrist": {
+      "pin_count": 1,
+      "stack_mm": 9.0,
+      "clevis_y_centers": [
+        -3.0,
+        3.0
+      ],
+      "ear_tenon_len_mm": 6.5,
+      "ear_tenon_h_mm": 6.0,
+      "ear_tenon_w_range": [
+        -0.5,
+        5.5
+      ],
+      "head_tilt_deg": -8.0,
+      "tilt_range_deg": [
+        -35.0,
+        35.0
+      ]
+    },
+    "head": {
+      "crown_u0": 10.0,
+      "crown_u1": 46.0,
+      "crown_half_y": 15.0,
+      "crown_w0": -2.0,
+      "crown_w1": 10.0,
+      "h2_size_mm": 23.0,
+      "led_u": 28.0,
+      "canopy": {
+        "A_rear_crown": [
+          10.0,
+          15.0,
+          10.0
+        ],
+        "B_front_crown": [
+          46.0,
+          15.0,
+          10.0
+        ],
+        "C_visor_knuck": [
+          84.0,
+          38.0,
+          -16.0
+        ],
+        "D_lip_bottom": [
+          84.0,
+          38.0,
+          -25.0
+        ],
+        "M_wing_flare": [
+          44.0,
+          40.0,
+          -25.0
+        ],
+        "E_rear_bottom": [
+          2.0,
+          31.0,
+          -25.0
+        ],
+        "tab_w": 7.5
+      }
+    }
+  }
+}

@@ -573,5 +573,138 @@
     "public_id": "casey-site/casey-site/research/ai_to_physical/v6p2_blender_orbit",
     "resource_type": "video",
     "uploaded_at": "2026-11-28T13:29:21.803Z"
+  },
+  "making/foamcore_ai/renders/cygne_draft_01_hero2.png": {
+    "hash": "cd901bda291dfb90e00a6aa406b9ad44",
+    "url": "https://res.cloudinary.com/do7oi2ioy/image/upload/v1795981090/casey-site/casey-site/making/foamcore_ai/renders/cygne_draft_01_hero2.jpg",
+    "public_id": "casey-site/casey-site/making/foamcore_ai/renders/cygne_draft_01_hero2",
+    "resource_type": "image",
+    "uploaded_at": "2026-11-29T19:38:12.285Z"
+  },
+  "making/foamcore_ai/plans/CYGNE_DRAFT_Cutting_Plan_A4_1to1.pdf": {
+    "hash": "7e3889c8d2e85d4560a00c44a2b16a57",
+    "url": "https://res.cloudinary.com/do7oi2ioy/raw/upload/v1795981092/casey-site/making/foamcore_ai/plans/CYGNE_DRAFT_Cutting_Plan_A4_1to1.pdf",
+    "public_id": "casey-site/making/foamcore_ai/plans/CYGNE_DRAFT_Cutting_Plan_A4_1to1.pdf",
+    "resource_type": "raw",
+    "uploaded_at": "2026-11-29T19:38:13.711Z"
+  },
+  "making/foamcore_ai/plans/CYGNE_DRAFT_Assembly_Plan.pdf": {
+    "hash": "57afa12a6680986c46037c28cb9d34a5",
+    "url": "https://res.cloudinary.com/do7oi2ioy/raw/upload/v1795981095/casey-site/making/foamcore_ai/plans/CYGNE_DRAFT_Assembly_Plan.pdf",
+    "public_id": "casey-site/making/foamcore_ai/plans/CYGNE_DRAFT_Assembly_Plan.pdf",
+    "resource_type": "raw",
+    "uploaded_at": "2026-11-29T19:38:15.512Z"
+  },
+  "making/foamcore_ai/evolution/v1_handout_page1.png": {
+    "hash": "2c1b90335967150c05b741feb66146e8",
+    "url": "https://res.cloudinary.com/do7oi2ioy/image/upload/v1795981095/casey-site/casey-site/making/foamcore_ai/evolution/v1_handout_page1.png",
+    "public_id": "casey-site/casey-site/making/foamcore_ai/evolution/v1_handout_page1",
+    "resource_type": "image",
+    "uploaded_at": "2026-11-29T19:38:17.042Z"
+  },
+  "making/foamcore_ai/evolution/v2_01_hero_3quarter.png": {
+    "hash": "9b4184c1e181e33f560c16296c359032",
+    "url": "https://res.cloudinary.com/do7oi2ioy/image/upload/v1795981097/casey-site/casey-site/making/foamcore_ai/evolution/v2_01_hero_3quarter.jpg",
+    "public_id": "casey-site/casey-site/making/foamcore_ai/evolution/v2_01_hero_3quarter",
+    "resource_type": "image",
+    "uploaded_at": "2026-11-29T19:38:18.549Z"
+  },
+  "making/foamcore_ai/evolution/concepts_01_lineup_overview.png": {
+    "hash": "e129accf0121ce626871c9eaadf5ec5b",
+    "url": "https://res.cloudinary.com/do7oi2ioy/image/upload/v1795981098/casey-site/casey-site/making/foamcore_ai/evolution/concepts_01_lineup_overview.jpg",
+    "public_id": "casey-site/casey-site/making/foamcore_ai/evolution/concepts_01_lineup_overview",
+    "resource_type": "image",
+    "uploaded_at": "2026-11-29T19:38:19.642Z"
+  },
+  "making/foamcore_ai/evolution/id_01_lineup_EFG.png": {
+    "hash": "fa3c18f53be9e0b59bc296c8e5d65ee2",
+    "url": "https://res.cloudinary.com/do7oi2ioy/image/upload/v1795981100/casey-site/casey-site/making/foamcore_ai/evolution/id_01_lineup_EFG.jpg",
+    "public_id": "casey-site/casey-site/making/foamcore_ai/evolution/id_01_lineup_EFG",
+    "resource_type": "image",
+    "uploaded_at": "2026-11-29T19:38:21.494Z"
+  },
+  "making/foamcore_ai/evolution/v1_sheet1_foamcore.png": {
+    "hash": "3932128e565c5163bb7d49a5523133c4",
+    "url": "https://res.cloudinary.com/do7oi2ioy/image/upload/v1795981101/casey-site/casey-site/making/foamcore_ai/evolution/v1_sheet1_foamcore.png",
+    "public_id": "casey-site/casey-site/making/foamcore_ai/evolution/v1_sheet1_foamcore",
+    "resource_type": "image",
+    "uploaded_at": "2026-11-29T19:38:22.768Z"
+  },
+  "making/foamcore_ai/evolution/v2_02_gimbal_hood_closeup.png": {
+    "hash": "cbfaff2911117cbb473e93e968c24f22",
+    "url": "https://res.cloudinary.com/do7oi2ioy/image/upload/v1795981102/casey-site/casey-site/making/foamcore_ai/evolution/v2_02_gimbal_hood_closeup.jpg",
+    "public_id": "casey-site/casey-site/making/foamcore_ai/evolution/v2_02_gimbal_hood_closeup",
+    "resource_type": "image",
+    "uploaded_at": "2026-11-29T19:38:24.084Z"
+  },
+  "making/foamcore_ai/evolution/concepts_02_wrist_macro_BCD.png": {
+    "hash": "51e7a79a9cbd484a7b169060dd8b9497",
+    "url": "https://res.cloudinary.com/do7oi2ioy/image/upload/v1795981104/casey-site/casey-site/making/foamcore_ai/evolution/concepts_02_wrist_macro_BCD.jpg",
+    "public_id": "casey-site/casey-site/making/foamcore_ai/evolution/concepts_02_wrist_macro_BCD",
+    "resource_type": "image",
+    "uploaded_at": "2026-11-29T19:38:25.089Z"
+  },
+  "making/foamcore_ai/evolution/id_02_concept_E_kumiko_fold.png": {
+    "hash": "8c9e74107e05143fbd3ae51d3ee394d8",
+    "url": "https://res.cloudinary.com/do7oi2ioy/image/upload/v1795981106/casey-site/casey-site/making/foamcore_ai/evolution/id_02_concept_E_kumiko_fold.jpg",
+    "public_id": "casey-site/casey-site/making/foamcore_ai/evolution/id_02_concept_E_kumiko_fold",
+    "resource_type": "image",
+    "uploaded_at": "2026-11-29T19:38:27.041Z"
+  },
+  "making/foamcore_ai/evolution/id_03_concept_F_cygne_hero.png": {
+    "hash": "c17b5337f74394345b2987e2d3083ef7",
+    "url": "https://res.cloudinary.com/do7oi2ioy/image/upload/v1795981107/casey-site/casey-site/making/foamcore_ai/evolution/id_03_concept_F_cygne_hero.jpg",
+    "public_id": "casey-site/casey-site/making/foamcore_ai/evolution/id_03_concept_F_cygne_hero",
+    "resource_type": "image",
+    "uploaded_at": "2026-11-29T19:38:27.844Z"
+  },
+  "making/foamcore_ai/renders/cygne_draft_02_wrist_hood_macro.png": {
+    "hash": "70a7552d26d69a29b6f12dfb03698067",
+    "url": "https://res.cloudinary.com/do7oi2ioy/image/upload/v1795981108/casey-site/casey-site/making/foamcore_ai/renders/cygne_draft_02_wrist_hood_macro.jpg",
+    "public_id": "casey-site/casey-site/making/foamcore_ai/renders/cygne_draft_02_wrist_hood_macro",
+    "resource_type": "image",
+    "uploaded_at": "2026-11-29T19:38:28.736Z"
+  },
+  "making/foamcore_ai/renders/cygne_draft_03_base_and_spine_detail.png": {
+    "hash": "0e48edc332350934d12f3543c9b5ba4f",
+    "url": "https://res.cloudinary.com/do7oi2ioy/image/upload/v1795981108/casey-site/casey-site/making/foamcore_ai/renders/cygne_draft_03_base_and_spine_detail.jpg",
+    "public_id": "casey-site/casey-site/making/foamcore_ai/renders/cygne_draft_03_base_and_spine_detail",
+    "resource_type": "image",
+    "uploaded_at": "2026-11-29T19:38:29.421Z"
+  },
+  "making/foamcore_ai/renders/cygne_draft_04_rear_keel_detail.png": {
+    "hash": "6a259d95293d70f834e26cca978e5abe",
+    "url": "https://res.cloudinary.com/do7oi2ioy/image/upload/v1795981109/casey-site/casey-site/making/foamcore_ai/renders/cygne_draft_04_rear_keel_detail.jpg",
+    "public_id": "casey-site/casey-site/making/foamcore_ai/renders/cygne_draft_04_rear_keel_detail",
+    "resource_type": "image",
+    "uploaded_at": "2026-11-29T19:38:30.293Z"
+  },
+  "making/foamcore_ai/plans/sheet1_foamcore_preview.png": {
+    "hash": "0d3d4dfcc9551959d6ed3513208367f4",
+    "url": "https://res.cloudinary.com/do7oi2ioy/image/upload/v1795981110/casey-site/casey-site/making/foamcore_ai/plans/sheet1_foamcore_preview.png",
+    "public_id": "casey-site/casey-site/making/foamcore_ai/plans/sheet1_foamcore_preview",
+    "resource_type": "image",
+    "uploaded_at": "2026-11-29T19:38:32.411Z"
+  },
+  "making/foamcore_ai/plans/sheet2_canopy_preview.png": {
+    "hash": "8dfa216fad5f9d33949208fffae2f078",
+    "url": "https://res.cloudinary.com/do7oi2ioy/image/upload/v1795981112/casey-site/casey-site/making/foamcore_ai/plans/sheet2_canopy_preview.png",
+    "public_id": "casey-site/casey-site/making/foamcore_ai/plans/sheet2_canopy_preview",
+    "resource_type": "image",
+    "uploaded_at": "2026-11-29T19:38:34.322Z"
+  },
+  "making/foamcore_ai/plans/assembly_page1_preview.png": {
+    "hash": "70884b488fe124e25be61cc02329c525",
+    "url": "https://res.cloudinary.com/do7oi2ioy/image/upload/v1795981114/casey-site/casey-site/making/foamcore_ai/plans/assembly_page1_preview.png",
+    "public_id": "casey-site/casey-site/making/foamcore_ai/plans/assembly_page1_preview",
+    "resource_type": "image",
+    "uploaded_at": "2026-11-29T19:38:35.814Z"
+  },
+  "making/foamcore_ai/plans/assembly_page2_preview.png": {
+    "hash": "c6c3c4e1854e5fe7e2bd783ddd3d61a7",
+    "url": "https://res.cloudinary.com/do7oi2ioy/image/upload/v1795981116/casey-site/casey-site/making/foamcore_ai/plans/assembly_page2_preview.png",
+    "public_id": "casey-site/casey-site/making/foamcore_ai/plans/assembly_page2_preview",
+    "resource_type": "image",
+    "uploaded_at": "2026-11-29T19:38:37.165Z"
   }
 }
