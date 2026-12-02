@@ -706,5 +706,12 @@
     "public_id": "casey-site/casey-site/making/foamcore_ai/plans/assembly_page2_preview",
     "resource_type": "image",
     "uploaded_at": "2026-11-29T19:38:37.165Z"
+  },
+  "research/lamp-studio/v2_plaque_fix_verify.png": {
+    "hash": "a615eca1dc6afa93153acbeaf9f6d6c0",
+    "url": "https://res.cloudinary.com/do7oi2ioy/image/upload/v1796221127/casey-site/casey-site/research/lamp-studio/v2_plaque_fix_verify.jpg",
+    "public_id": "casey-site/casey-site/research/lamp-studio/v2_plaque_fix_verify",
+    "resource_type": "image",
+    "uploaded_at": "2026-12-02T14:18:48.269Z"
   }
 }

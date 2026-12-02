@@ -9,10 +9,10 @@ tags:
   - VR
   - design
   - research
-image: /media/research/lamp-studio/v2_plaque_fix_verify.png
+image: https://res.cloudinary.com/do7oi2ioy/image/upload/v1796221127/casey-site/casey-site/research/lamp-studio/v2_plaque_fix_verify.jpg
 ---
 Web Based version of our VR exhibition of lamps
 
-![Open-Vis Lamp Design Studio V2 — Interactive Quest 3 WebXR](/media/research/lamp-studio/v2_plaque_fix_verify.png)
+![Open-Vis Lamp Design Studio V2 — Interactive Quest 3 WebXR](https://res.cloudinary.com/do7oi2ioy/image/upload/v1796221127/casey-site/casey-site/research/lamp-studio/v2_plaque_fix_verify.jpg)
 
 [Open Interactive Presentation](/lamp-studio/)
