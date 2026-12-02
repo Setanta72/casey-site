@@ -1,0 +1,548 @@
+{
+  "schema_version": "2.0",
+  "studio": {
+    "title": "OPEN-VIS LAMP DESIGN STUDIO",
+    "subtitle": "From Spring-Counterbalanced Anglepoise CAD to Timber Kumiko-Truss & 1\u00d7 A4 Foam-Core Prototypes",
+    "bench_top_z": 0.86,
+    "mat_thickness": 0.0025
+  },
+  "bays": [
+    {
+      "id": "BAY1",
+      "num": "01",
+      "title": "METAL ANGLEPOISE LINEAGE",
+      "subtitle": "Blenderite Studio \u00b7 Colorway Explorations, Parametric CAD Benchmark & Electrical Kinematics",
+      "accent_hex": "#3B82F6",
+      "atlas_file": "atlas_plaques_bay1.png"
+    },
+    {
+      "id": "BAY2",
+      "num": "02",
+      "title": "TIMBER KUMIKO-TRUSS LINEAGE",
+      "subtitle": "Baltic Birch CNC + Laser Joinery \u00b7 From V1\u2013V4 Concepts to V5 Split-Spine & V7 Zero-Hardware Kit",
+      "accent_hex": "#D97706",
+      "atlas_file": "atlas_plaques_bay2.png"
+    },
+    {
+      "id": "BAY3",
+      "num": "03",
+      "title": "FOAM-CORE INDUCTION LINEAGE",
+      "subtitle": "1\u00d7 A4 3 mm Foam Core + 160 gsm Paper \u00b7 Studio Modelmaking Studies A\u2013G to CYGNE-DRAFT V3.1",
+      "accent_hex": "#10B981",
+      "atlas_file": "atlas_plaques_bay3.png"
+    }
+  ],
+  "lamps": [
+    {
+      "id": "M01",
+      "node_name": "Interact_Lamp_M01",
+      "bay": "BAY1",
+      "title": "Anglepoise \u2014 Original Cobalt",
+      "subtitle": "Series 01 \u00b7 Baseline Enamel Study",
+      "description": "Foundational cantilevered desk lamp study pairing spun cobalt-blue enamel shade and frustum base with brushed stainless parallelogram linkages.",
+      "materials": "Enamel Steel \u00b7 Brushed Stainless",
+      "specs": "H 477 mm \u00b7 Dual-Arm Reach",
+      "mat_label": "M01  ORIGINAL COBALT",
+      "height_m": 0.477,
+      "is_explodable": false,
+      "explode_offsets_yup": {},
+      "station_pos_yup": [
+        -4.475,
+        0.86,
+        2.95
+      ]
+    },
+    {
+      "id": "M02",
+      "node_name": "Interact_Lamp_M02",
+      "bay": "BAY1",
+      "title": "Anglepoise \u2014 Architect Bone",
+      "subtitle": "Series 01 \u00b7 Tall Drafting Proportion",
+      "description": "Extended-elevation studio drafting proportion finished in warm architectural bone enamel for glare-free overhead illumination across A1 drawing boards.",
+      "materials": "Matte Bone Enamel \u00b7 Brushed Alloy",
+      "specs": "H 556 mm \u00b7 High-Reach Study",
+      "mat_label": "M02  ARCHITECT BONE",
+      "height_m": 0.555,
+      "is_explodable": false,
+      "explode_offsets_yup": {},
+      "station_pos_yup": [
+        -4.475,
+        0.86,
+        2.15
+      ]
+    },
+    {
+      "id": "M03",
+      "node_name": "Interact_Lamp_M03",
+      "bay": "BAY1",
+      "title": "Anglepoise \u2014 Atelier Terracotta",
+      "subtitle": "Series 01 \u00b7 Compact Desk Edition",
+      "description": "Lowered intimate desk-task posture with warm terracotta powder-coat, balancing tactile ceramic color warmth against industrial steel fasteners.",
+      "materials": "Terracotta Enamel \u00b7 Steel Hardware",
+      "specs": "H 395 mm \u00b7 Compact Footprint",
+      "mat_label": "M03  ATELIER TERRACOTTA",
+      "height_m": 0.395,
+      "is_explodable": false,
+      "explode_offsets_yup": {},
+      "station_pos_yup": [
+        -4.475,
+        0.86,
+        1.35
+      ]
+    },
+    {
+      "id": "M04",
+      "node_name": "Interact_Lamp_M04",
+      "bay": "BAY1",
+      "title": "Anglepoise \u2014 Heritage Green",
+      "subtitle": "Series 01 \u00b7 Library Task Study",
+      "description": "Classic British workshop and library green finish paired with a forward-canted shade geometry tuned for concentrated reading pools.",
+      "materials": "Heritage Green Enamel \u00b7 Stainless",
+      "specs": "H 494 mm \u00b7 Forward Cantilever",
+      "mat_label": "M04  HERITAGE GREEN",
+      "height_m": 0.494,
+      "is_explodable": false,
+      "explode_offsets_yup": {},
+      "station_pos_yup": [
+        -4.475,
+        0.86,
+        0.55
+      ]
+    },
+    {
+      "id": "M05",
+      "node_name": "Interact_Lamp_M05",
+      "bay": "BAY1",
+      "title": "Anglepoise \u2014 Noir Obsidian",
+      "subtitle": "Series 01 \u00b7 Monochrome Concept",
+      "description": "Low-slung matte obsidian concept that seeded the later Noir engineered edition, emphasizing crisp specular rim highlights along dark metal arms.",
+      "materials": "Matte Obsidian Finish \u00b7 Dark Alloy",
+      "specs": "H 438 mm \u00b7 Wide-Stance Pose",
+      "mat_label": "M05  NOIR OBSIDIAN",
+      "height_m": 0.438,
+      "is_explodable": false,
+      "explode_offsets_yup": {},
+      "station_pos_yup": [
+        -4.475,
+        0.86,
+        -0.25
+      ]
+    },
+    {
+      "id": "M06",
+      "node_name": "Interact_Lamp_M06",
+      "bay": "BAY1",
+      "title": "Anglepoise \u2014 Bauhaus Vermilion",
+      "subtitle": "Series 01 \u00b7 Signal-Red Edition",
+      "description": "High-contrast modernist signal-vermilion study exploring bold primary-color punctuation against brushed metallic linkages and black cord.",
+      "materials": "Vermilion Enamel \u00b7 Brushed Steel",
+      "specs": "H 470 mm \u00b7 Modernist Study",
+      "mat_label": "M06  BAUHAUS VERMILION",
+      "height_m": 0.47,
+      "is_explodable": false,
+      "explode_offsets_yup": {},
+      "station_pos_yup": [
+        -4.475,
+        0.86,
+        -1.05
+      ]
+    },
+    {
+      "id": "M07",
+      "node_name": "Interact_Lamp_M07",
+      "bay": "BAY1",
+      "title": "Anglepoise \u2014 Engineered CAD",
+      "subtitle": "Series 02 \u00b7 57-Part Parametric Benchmark",
+      "description": "Full mechanical CAD reconstruction with dual tension-spring counterbalance geometry, machined clevis forks, cast-iron plinth mass, and 11/11 clearance pass.",
+      "materials": "Cast Iron \u00b7 Aluminum \u00b7 Spring Steel",
+      "specs": "H 458 mm \u00b7 57 Parts \u00b7 5.26 kg",
+      "mat_label": "M07  ENGINEERED CAD",
+      "height_m": 0.458,
+      "is_explodable": false,
+      "explode_offsets_yup": {},
+      "station_pos_yup": [
+        -4.475,
+        0.86,
+        -1.85
+      ]
+    },
+    {
+      "id": "M08",
+      "node_name": "Interact_Lamp_M08",
+      "bay": "BAY1",
+      "title": "Anglepoise \u2014 Noir V3 Electrical",
+      "subtitle": "Series 02 \u00b7 Final Flex-Cord & Spring Build",
+      "description": "Anodized obsidian culmination of the metal study adding full braided flex-cord service loops across every pivot, ceramic socket, and brass hardware accents.",
+      "materials": "Matte Black Anodized \u00b7 Brass \u00b7 Fabric Cord",
+      "specs": "H 398 mm \u00b7 Complete Electrical Spec",
+      "mat_label": "M08  NOIR V3 ELECTRICAL",
+      "height_m": 0.398,
+      "is_explodable": true,
+      "explode_offsets_yup": {
+        "01_Base_Plinth": [
+          0.0,
+          0.0,
+          -0.0
+        ],
+        "02_Hardware_Fasteners": [
+          0.0,
+          0.11,
+          -0.14
+        ],
+        "03_Lower_Arm": [
+          -0.08,
+          0.15,
+          -0.0
+        ],
+        "04_Upper_Arm": [
+          -0.03,
+          0.29,
+          -0.0
+        ],
+        "05_Shade_Head": [
+          0.14,
+          0.39,
+          -0.0
+        ],
+        "06_LED_Emitter": [
+          0.16,
+          0.52,
+          -0.0
+        ]
+      },
+      "station_pos_yup": [
+        -4.475,
+        0.86,
+        -2.65
+      ]
+    },
+    {
+      "id": "K01",
+      "node_name": "Interact_Lamp_K01",
+      "bay": "BAY2",
+      "title": "Kumiko V1 \u2014 Classic 16-Rib Birch",
+      "subtitle": "Concept Study \u00b7 Flush Half-Lap Bell",
+      "description": "Origin of the signature 16-rib flush 50/50 half-lap Kumiko shade paired with 6 mm birch arms and a classic stepped 12 mm laminated plinth.",
+      "materials": "6 & 12 mm Baltic Birch \u00b7 Black Oxide",
+      "specs": "H 470 mm \u00b7 16-Rib Radial Bell",
+      "mat_label": "K01  V1 CLASSIC 16-RIB",
+      "height_m": 0.47,
+      "is_explodable": false,
+      "explode_offsets_yup": {},
+      "station_pos_yup": [
+        -2.25,
+        0.86,
+        -3.6
+      ]
+    },
+    {
+      "id": "K02",
+      "node_name": "Interact_Lamp_K02",
+      "bay": "BAY2",
+      "title": "Kumiko V2 \u2014 Tulip 12-Rib",
+      "subtitle": "Concept Study \u00b7 Twin-Pill & Chamfer Base",
+      "description": "Explores an organic 12-rib tulip-profiled wooden diffuser suspended from twin pill-slotted birch arms over a beveled 12 mm octagonal base.",
+      "materials": "Baltic Birch Ply \u00b7 Brushed Brass",
+      "specs": "H 488 mm \u00b7 12-Rib Tulip Canopy",
+      "mat_label": "K02  V2 TULIP 12-RIB",
+      "height_m": 0.488,
+      "is_explodable": false,
+      "explode_offsets_yup": {},
+      "station_pos_yup": [
+        -1.35,
+        0.86,
+        -3.6
+      ]
+    },
+    {
+      "id": "K03",
+      "node_name": "Interact_Lamp_K03",
+      "bay": "BAY2",
+      "title": "Kumiko V3 \u2014 Angled Drafting Hood",
+      "subtitle": "Concept Study \u00b7 Asymmetric Visor",
+      "description": "Directional architectural drafting hood with tapered 6 mm arms and smoked timber plinth; directly inspired the later foam-core drafting hood lineage.",
+      "materials": "Natural & Smoked Birch \u00b7 Steel Pivots",
+      "specs": "H 446 mm \u00b7 Directional Task Hood",
+      "mat_label": "K03  V3 DRAFTING HOOD",
+      "height_m": 0.446,
+      "is_explodable": false,
+      "explode_offsets_yup": {},
+      "station_pos_yup": [
+        -0.45,
+        0.86,
+        -3.6
+      ]
+    },
+    {
+      "id": "K04",
+      "node_name": "Interact_Lamp_K04",
+      "bay": "BAY2",
+      "title": "Kumiko V4 \u2014 Cantilever Charcoal",
+      "subtitle": "Concept Study \u00b7 Selected Base Architecture",
+      "description": "Introduced the sculptural cantilevered 3\u00d712 mm terraced base paired with contrasting charcoal-stained arms; selected to merge with V1's natural birch upper.",
+      "materials": "Birch & Charcoal Ply \u00b7 16-Rib Bell",
+      "specs": "H 481 mm \u00b7 Cantilevered Plinth",
+      "mat_label": "K04  V4 CANTILEVER BASE",
+      "height_m": 0.481,
+      "is_explodable": false,
+      "explode_offsets_yup": {},
+      "station_pos_yup": [
+        0.45,
+        0.86,
+        -3.6
+      ]
+    },
+    {
+      "id": "K05",
+      "node_name": "Interact_Lamp_K05",
+      "bay": "BAY2",
+      "title": "Kumiko V5 \u2014 Engineered Split-Spine",
+      "subtitle": "Hybrid CNC + Laser + FDM Reference",
+      "description": "Mechanical audit breakthrough uniting V1 upper + V4 base: split interlocking wrist spine for unbroken shade rings, steel-ballasted CNC base, and 12V PWM dimmer.",
+      "materials": "CNC 12 mm + Laser 6 mm Birch \u00b7 PETG \u00b7 Steel",
+      "specs": "H 470 mm \u00b7 FoS 4.09 \u00b7 Split-Spine Shade",
+      "mat_label": "K05  V5 ENGINEERED",
+      "height_m": 0.47,
+      "is_explodable": false,
+      "explode_offsets_yup": {},
+      "station_pos_yup": [
+        1.35,
+        0.86,
+        -3.6
+      ]
+    },
+    {
+      "id": "K06",
+      "node_name": "Interact_Lamp_K06",
+      "bay": "BAY2",
+      "title": "KUMIKO-OPEN (V7) \u2014 Zero-Hardware Kit",
+      "subtitle": "Open-Source 1\u00d7 A2 Laser + 100% PLA",
+      "description": "Eliminates CNC milling and all purchased bolts: 1\u00d7 A2 laser birch sheet, dry play-sand ballast cassettes, M14/M12 PLA buttress bolts, and 48-tooth Micro-Hirth clutches.",
+      "materials": "1\u00d7 A2 6 mm Birch \u00b7 Bambu PLA Basic \u00b7 Sand",
+      "specs": "H 433 mm \u00b7 Zero Metal Fasteners \u00b7 <$20 Kit",
+      "mat_label": "K06  V7 KUMIKO-OPEN",
+      "height_m": 0.433,
+      "is_explodable": true,
+      "explode_offsets_yup": {
+        "01_Base_Plinth": [
+          0.0,
+          0.0,
+          -0.0
+        ],
+        "02_Hardware_Fasteners": [
+          0.0,
+          0.11,
+          -0.14
+        ],
+        "03_Lower_Arm": [
+          -0.08,
+          0.15,
+          -0.0
+        ],
+        "04_Upper_Arm": [
+          -0.03,
+          0.29,
+          -0.0
+        ],
+        "05_Shade_Head": [
+          0.14,
+          0.39,
+          -0.0
+        ],
+        "06_LED_Emitter": [
+          0.16,
+          0.52,
+          -0.0
+        ]
+      },
+      "station_pos_yup": [
+        2.25,
+        0.86,
+        -3.6
+      ]
+    },
+    {
+      "id": "F01",
+      "node_name": "Interact_Lamp_F01",
+      "bay": "BAY3",
+      "title": "Foam Concept A \u2014 Frozen Gimbal",
+      "subtitle": "Induction Study \u00b7 Twin-Boom H-Frame",
+      "description": "Baseline zero-glue student prototype using a 55 mm wide twin-boom gantry cradling a folded 160 gsm paper drafting hood on symmetric brass split-pin trunnions.",
+      "materials": "3 mm Foam Core \u00b7 160 gsm Paper \u00b7 8 Brass Pins",
+      "specs": "H 217 mm \u00b7 1\u00d7 A4 Sheet \u00b7 Neutral Trunnion",
+      "mat_label": "F01  A  FROZEN GIMBAL",
+      "height_m": 0.217,
+      "is_explodable": false,
+      "explode_offsets_yup": {},
+      "station_pos_yup": [
+        4.475,
+        0.86,
+        -2.65
+      ]
+    },
+    {
+      "id": "F02",
+      "node_name": "Interact_Lamp_F02",
+      "bay": "BAY3",
+      "title": "Foam Concept B \u2014 Dorsal Spine",
+      "subtitle": "Central-Wrist Study \u00b7 9 mm Arm Envelope",
+      "description": "First slimming iteration shrinking the 55 mm gantry down to a 9 mm central arm stack directly echoing V6 Birch, with a dorsal foam fin entering the hood roof.",
+      "materials": "3 mm Foam Core \u00b7 Cream Paper \u00b7 Brass Pins",
+      "specs": "H 210 mm \u00b7 9 mm Central Double-Shear",
+      "mat_label": "F02  B  DORSAL SPINE",
+      "height_m": 0.21,
+      "is_explodable": false,
+      "explode_offsets_yup": {},
+      "station_pos_yup": [
+        4.475,
+        0.86,
+        -1.85
+      ]
+    },
+    {
+      "id": "F03",
+      "node_name": "Interact_Lamp_F03",
+      "bay": "BAY3",
+      "title": "Foam Concept C \u2014 Rear Bulkhead",
+      "subtitle": "Central-Wrist Study \u00b7 Unbroken Roof",
+      "description": "Removes the dorsal roof slit by routing the internal 3 mm structural spine straight out the rear bulkhead into the 9 mm clevis, leaving a pure flat paper roof.",
+      "materials": "3 mm Foam Core \u00b7 Cream Paper \u00b7 Micro LED",
+      "specs": "H 220 mm \u00b7 Unbroken Drafting Canopy",
+      "mat_label": "F03  C  REAR BULKHEAD",
+      "height_m": 0.22,
+      "is_explodable": false,
+      "explode_offsets_yup": {},
+      "station_pos_yup": [
+        4.475,
+        0.86,
+        -1.05
+      ]
+    },
+    {
+      "id": "F04",
+      "node_name": "Interact_Lamp_F04",
+      "bay": "BAY3",
+      "title": "Foam Concept D \u2014 Gable Saddle",
+      "subtitle": "Central-Wrist Study \u00b7 Faceted Crown",
+      "description": "Explores a pitched-gable paper hood topped with a sculpted dorsal keel saddle framing the machined aluminum twist-on micro LED finial.",
+      "materials": "3 mm Foam Core \u00b7 160 gsm Paper \u00b7 Micro LED",
+      "specs": "H 210 mm \u00b7 Pitched-Roof Saddle",
+      "mat_label": "F04  D  GABLE SADDLE",
+      "height_m": 0.21,
+      "is_explodable": false,
+      "explode_offsets_yup": {},
+      "station_pos_yup": [
+        4.475,
+        0.86,
+        -0.25
+      ]
+    },
+    {
+      "id": "F05",
+      "node_name": "Interact_Lamp_F05",
+      "bay": "BAY3",
+      "title": "Concept E \u2014 KUMIKO-FOLD",
+      "subtitle": "Atelier Craft \u00b7 Rabbeted Monolith & Dado T-Beam",
+      "description": "Introduces low-temp hot-glue modelmaking craft: seamless 90\u00b0 rabbet-folded floating plinth, dado-recessed T/U articulated arms, and origami wing-pleated visor.",
+      "materials": "Rabbeted Foam Core \u00b7 Cream Paper \u00b7 3 Brass Pins",
+      "specs": "H 211 mm \u00b7 25 g Coin Ballast \u00b7 50 min Build",
+      "mat_label": "F05  E  KUMIKO-FOLD",
+      "height_m": 0.211,
+      "is_explodable": false,
+      "explode_offsets_yup": {},
+      "station_pos_yup": [
+        4.475,
+        0.86,
+        0.55
+      ]
+    },
+    {
+      "id": "F06",
+      "node_name": "Interact_Lamp_F06",
+      "bay": "BAY3",
+      "title": "Concept F \u2014 CYGNE",
+      "subtitle": "Atelier Craft \u00b7 Kerf-Bent Ribbon Arch",
+      "description": "Single unbroken kerf-bent foam ribbon sweeping from a seamless pill monolith, locked by an internal keel spine and suspending a glowing 8-facet origami bell.",
+      "materials": "Kerf-Bent Foam Core \u00b7 Origami Paper Bell",
+      "specs": "H 205 mm \u00b7 Continuous Arch \u00b7 2 Brass Pins",
+      "mat_label": "F06  F  CYGNE ARCH",
+      "height_m": 0.205,
+      "is_explodable": false,
+      "explode_offsets_yup": {},
+      "station_pos_yup": [
+        4.475,
+        0.86,
+        1.35
+      ]
+    },
+    {
+      "id": "F07",
+      "node_name": "Interact_Lamp_F07",
+      "bay": "BAY3",
+      "title": "Concept G \u2014 ATELIER PRISM",
+      "subtitle": "Atelier Craft \u00b7 45\u00b0 V-Groove & Akari Lantern",
+      "description": "Swiss architectural 45\u00b0 V-groove chamfered plinth and folded hollow prism spars supporting a rhythmic accordion-pleated Noguchi-inspired Akari paper lantern.",
+      "materials": "V-Groove Foam Core \u00b7 Pleated Cream Paper",
+      "specs": "H 211 mm \u00b7 Hollow Prism Spars",
+      "mat_label": "F07  G  ATELIER PRISM",
+      "height_m": 0.211,
+      "is_explodable": false,
+      "explode_offsets_yup": {},
+      "station_pos_yup": [
+        4.475,
+        0.86,
+        2.15
+      ]
+    },
+    {
+      "id": "F08",
+      "node_name": "Interact_Lamp_F08",
+      "bay": "BAY3",
+      "title": "CYGNE-DRAFT (V3.1) \u2014 Final Release",
+      "subtitle": "Production Induction Kit \u00b7 Positively-Tenoned",
+      "description": "Synthesizes F's kerf-bent arch + pill base with E's 11-panel origami drafting canopy, twin through-tenons pinned beneath the base, and 45\u00b0 inner LED stop plate.",
+      "materials": "1\u00d7 A4 Foam Core \u00b7 1\u00d7 A4 Paper \u00b7 M20 Washers",
+      "specs": "H 202 mm \u00b7 1-Pin Wrist \u00b7 Final Workshop Kit",
+      "mat_label": "F08  CYGNE-DRAFT V3.1",
+      "height_m": 0.202,
+      "is_explodable": true,
+      "explode_offsets_yup": {
+        "01_Base_Plinth": [
+          0.0,
+          0.0,
+          -0.0
+        ],
+        "02_Hardware_Fasteners": [
+          0.0,
+          0.07,
+          -0.09
+        ],
+        "03_Lower_Arm": [
+          -0.05,
+          0.09,
+          -0.0
+        ],
+        "04_Upper_Arm": [
+          0.02,
+          0.17,
+          -0.0
+        ],
+        "05_Shade_Head": [
+          0.09,
+          0.23,
+          -0.0
+        ],
+        "06_LED_Emitter": [
+          0.1,
+          0.32,
+          -0.0
+        ]
+      },
+      "station_pos_yup": [
+        4.475,
+        0.86,
+        2.95
+      ]
+    }
+  ]
+}

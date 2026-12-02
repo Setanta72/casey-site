@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>Open-Vis Lamp Design Studio V2 — Interactive Quest 3 WebXR</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%; height: 100%; overflow: hidden;
+      background: #1a1c1e;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+      color: #f4f2ed;
+    }
+    #canvas-host { width: 100%; height: 100%; position: fixed; inset: 0; }
+
+    #loader {
+      position: fixed; inset: 0; z-index: 30;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      background: radial-gradient(circle at 50% 35%, #272b2f 0%, #141618 100%);
+      transition: opacity 0.45s ease;
+    }
+    #loader.hidden { opacity: 0; pointer-events: none; }
+    .loader-badge {
+      font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase;
+      color: #5eead4; margin-bottom: 10px; font-weight: 700;
+    }
+    .loader-title { font-size: 26px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 6px; }
+    .loader-sub { font-size: 13px; color: #a1a8b0; margin-bottom: 22px; }
+    .progress-track {
+      width: 280px; height: 4px; border-radius: 99px; background: rgba(255,255,255,0.12); overflow: hidden;
+    }
+    #progress-bar {
+      width: 0%; height: 100%; background: linear-gradient(90deg, #14b8a6, #f59e0b);
+      transition: width 0.15s ease-out;
+    }
+    #loader-status { font-size: 12px; color: #8c959f; margin-top: 10px; font-variant-numeric: tabular-nums; }
+
+    #hud {
+      position: fixed; top: 16px; left: 16px; z-index: 10;
+      display: flex; flex-direction: column; gap: 10px;
+      max-width: 375px; pointer-events: none;
+    }
+    .hud-card {
+      pointer-events: auto;
+      background: rgba(16, 19, 22, 0.82);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,0.13);
+      border-radius: 12px; padding: 12px 14px;
+      box-shadow: 0 10px 28px rgba(0,0,0,0.34);
+    }
+    .hud-eyebrow {
+      font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase;
+      color: #5eead4; font-weight: 700; margin-bottom: 3px;
+    }
+    .hud-title { font-size: 15px; font-weight: 700; color: #f6f4ef; }
+    .hud-zone { font-size: 12px; color: #cbd5e1; margin-top: 3px; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    button.studio-btn {
+      appearance: none; border: 1px solid rgba(255,255,255,0.16);
+      background: rgba(255,255,255,0.07); color: #f4f2ed;
+      border-radius: 8px; padding: 6px 10px; font-size: 12px; font-weight: 600;
+      cursor: pointer; transition: background 0.15s, border-color 0.15s;
+    }
+    button.studio-btn:hover { background: rgba(255,255,255,0.16); border-color: rgba(255,255,255,0.35); }
+    button.studio-btn.active { background: #1e433e; border-color: #5eead4; color: #ecfdf5; }
+    button.studio-btn.amber.active { background: #78350f; border-color: #fbbf24; color: #fef3c7; }
+    .controls-hint { font-size: 11px; line-height: 1.5; color: #9ca3af; }
+    .controls-hint kbd {
+      background: rgba(255,255,255,0.12); padding: 1px 5px; border-radius: 4px;
+      color: #f3f4f6; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px;
+    }
+
+    /* Desktop Lamp Inspect Card */
+    #inspect-banner {
+      display: none; position: fixed; bottom: 76px; left: 50%; transform: translateX(-50%);
+      z-index: 15; background: rgba(16, 19, 22, 0.90);
+      border: 1px solid rgba(94, 234, 212, 0.45); border-radius: 12px;
+      padding: 10px 16px; align-items: center; gap: 14px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+    }
+    #inspect-banner.visible { display: flex; }
+    #inspect-title { font-size: 13px; font-weight: 700; color: #f8fafc; }
+    #inspect-sub { font-size: 11px; color: #94a3b8; }
+
+    body.in-xr #hud, body.in-xr #inspect-banner { display: none !important; }
+  </style>
+
+  <!-- 100% SELF-HOSTED VENDOR BUNDLE (ZERO EXTERNAL CDN — READY FOR caseyclan.ie!) -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/three/three.module.js",
+        "three/addons/": "./vendor/three/addons/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="canvas-host"></div>
+
+  <div id="loader">
+    <div class="loader-badge">Self-Hosted Meta Quest 3 WebXR · 1:1 Metric</div>
+    <div class="loader-title">Open-Vis Lamp Design Studio V2</div>
+    <div class="loader-sub">22 Interactive Prototypes · Wall Hero Prints · Exploded Flagships</div>
+    <div class="progress-track"><div id="progress-bar"></div></div>
+    <div id="loader-status">Loading self-hosted studio…</div>
+  </div>
+
+  <div id="hud">
+    <div class="hud-card">
+      <div class="hud-eyebrow">Interactive Exhibition V2 · 22 Models</div>
+      <div class="hud-title">Open-Vis Lamp Design Studio</div>
+      <div class="hud-zone" id="hud-zone">Location: Studio Courtyard Overview</div>
+      <div class="btn-row">
+        <button class="studio-btn active" data-bm="0">0 · Overview</button>
+        <button class="studio-btn" data-bm="1">1 · Metal</button>
+        <button class="studio-btn" data-bm="2">2 · Timber</button>
+        <button class="studio-btn" data-bm="3">3 · Foam-Core</button>
+      </div>
+      <div class="btn-row">
+        <button class="studio-btn" id="btn-lighting">☀ Daylight</button>
+        <button class="studio-btn amber" id="btn-explode">✦ Explode Flagships (E)</button>
+      </div>
+    </div>
+    <div class="hud-card controls-hint">
+      <strong>Desktop:</strong> Click any lamp to pick up &amp; inspect · Drag to orbit · <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> walk · <kbd>E</kbd> explode M08/K06/F08 · <kbd>L</kbd> Day/Evening<br />
+      <strong>Quest 3 VR:</strong> <strong>Grip</strong> any lamp to pick up (auto-returns on release) · <strong>Trigger</strong> to teleport or explode M08/K06/F08 · <kbd>A</kbd>/<kbd>X</kbd> Day/Evening · <kbd>B</kbd>/<kbd>Y</kbd> Explode All 3
+    </div>
+  </div>
+
+  <div id="inspect-banner">
+    <div>
+      <div id="inspect-title">Inspecting Lamp</div>
+      <div id="inspect-sub">Drag mouse to rotate 360° · Release / Return to glide back to mat</div>
+    </div>
+    <button class="studio-btn amber" id="btn-inspect-explode" style="display:none;">✦ Explode</button>
+    <button class="studio-btn active" id="btn-inspect-return">↩ Return to Mat</button>
+  </div>
+
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
