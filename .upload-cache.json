@@ -713,5 +713,12 @@
     "public_id": "casey-site/casey-site/research/lamp-studio/v2_plaque_fix_verify",
     "resource_type": "image",
     "uploaded_at": "2026-12-02T14:18:48.269Z"
+  },
+  "photos/a-child-and-wasps-this-cant-end-well_10231851213_o.jpg": {
+    "hash": "e5a193d153ff05e12b66b4c3a810b4a6",
+    "url": "https://res.cloudinary.com/do7oi2ioy/image/upload/v1796232694/casey-site/casey-site/photos/a-child-and-wasps-this-cant-end-well_10231851213_o.jpg",
+    "public_id": "casey-site/casey-site/photos/a-child-and-wasps-this-cant-end-well_10231851213_o",
+    "resource_type": "image",
+    "uploaded_at": "2026-12-02T17:31:39.328Z"
   }
 }

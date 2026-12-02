@@ -1,13 +1,20 @@
 ---
-title: "Selection from my Flickr Days"
-description: "A curated collection of photographs from my Flickr archive, spanning landscapes, street photography, macro work, and more"
-started: 2012-01-01
-updated: 2025-01-10
+title: Selection from my Flickr Days
+description: >-
+  A curated collection of photographs from my Flickr archive, spanning
+  landscapes, street photography, macro work, and more
+started: '2012-01-01T00:00:00.000Z'
+updated: '2025-01-10T00:00:00.000Z'
 status: complete
 category: photography
-tags: [flickr, archive, photographs, digital, film]
+tags:
+  - flickr
+  - archive
+  - photographs
+  - digital
+  - film
 ---
-
+![Image](https://res.cloudinary.com/do7oi2ioy/image/upload/v1796232694/casey-site/casey-site/photos/a-child-and-wasps-this-cant-end-well_10231851213_o.jpg)
 A selection of 70 photographs from my years on Flickr, organized into seven themes:
 
 - **Irish Landscapes** - The coastlines, towns, and countryside of Ireland
